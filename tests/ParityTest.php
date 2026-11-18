@@ -1,7 +1,7 @@
 <?php
 
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
 
 function parityCases(): array
 {

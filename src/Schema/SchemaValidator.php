@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Schema;
+namespace Sleak\Parity\Schema;
 
 use Opis\JsonSchema\Errors\ErrorFormatter;
 use Opis\JsonSchema\Validator;

@@ -1,6 +1,6 @@
 <?php
 
-use Parity\Support\Html;
+use Sleak\Parity\Support\Html;
 
 it('lists the html void elements', function () {
     expect(Html::VOID_ELEMENTS)->toBe([

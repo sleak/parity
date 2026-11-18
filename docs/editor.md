@@ -16,7 +16,7 @@ Config is injected with `wp_add_inline_script` before the Parity bundle when the
 ## Vite plugin
 
 ```js
-import parity from './vendor/adamalexandersson/parity/vite.js';
+import parity from './vendor/sleak/parity/vite.js';
 
 export default defineConfig({
     plugins: [parity()],

@@ -1,7 +1,7 @@
 <?php
 
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
 
 it('applies attr and style match outcomes in php', function () {
     $schema = require __DIR__.'/Fixtures/Schemas/outcomes-attr-style.php';

@@ -2,11 +2,11 @@
 
 use Illuminate\Support\HtmlString;
 use Illuminate\View\ComponentAttributeBag;
-use Parity\Component;
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
-use Parity\Support\ClassFactory;
-use Parity\View\Component as ViewComponent;
+use Sleak\Parity\Component;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Support\ClassFactory;
+use Sleak\Parity\View\Component as ViewComponent;
 
 it('renders a preset match with no presets configured', function () {
     config(['parity.presets' => []]);

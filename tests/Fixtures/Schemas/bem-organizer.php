@@ -1,6 +1,6 @@
 <?php
 
-use Parity\Component;
+use Sleak\Parity\Component;
 
 return Component::make('tabs')
     ->category('organizer')

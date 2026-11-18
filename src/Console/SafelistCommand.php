@@ -1,11 +1,11 @@
 <?php
 
-namespace Parity\Console;
+namespace Sleak\Parity\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
-use Parity\Config\ConfigCollector;
-use Parity\Contracts\Host;
+use Sleak\Parity\Config\ConfigCollector;
+use Sleak\Parity\Contracts\Host;
 
 class SafelistCommand extends Command
 {

@@ -1,8 +1,8 @@
 <?php
 
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
-use Parity\Render\SlotResolver;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Render\SlotResolver;
 
 it('collects expected default slot targets', function () {
     $cases = require __DIR__.'/Fixtures/Cases/structure-cases.php';

@@ -14,7 +14,7 @@ Define a component once in PHP. Parity renders it identically on the front end (
 ## Install
 
 ```bash
-composer require adamalexandersson/parity
+composer require sleak/parity
 ```
 
 Full four-step guide (config publish, Vite plugin, manifest): [docs/installation.md](docs/installation.md).

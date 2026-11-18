@@ -1,10 +1,10 @@
 <?php
 
-namespace Parity\Support;
+namespace Sleak\Parity\Support;
 
-use Parity\Contracts\Host;
-use Parity\Host\LaravelHost;
-use Parity\Host\WordPressHost;
+use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Host\LaravelHost;
+use Sleak\Parity\Host\WordPressHost;
 
 final class HostResolver
 {

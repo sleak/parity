@@ -2,9 +2,9 @@
 
 use Illuminate\Config\Repository;
 use Illuminate\Container\Container;
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
-use Parity\Support\ClassNameGenerator;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Support\ClassNameGenerator;
 
 beforeEach(function () {
     $container = Container::getInstance();

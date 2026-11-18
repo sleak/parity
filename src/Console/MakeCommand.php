@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Console;
+namespace Sleak\Parity\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
@@ -43,9 +43,9 @@ class MakeCommand extends Command
 
 namespace {$namespace};
 
-use Parity\\Component;
-use Parity\\Node;
-use Parity\\View\\Component as ParityComponent;
+use Sleak\\Parity\\Component;
+use Sleak\\Parity\\Node;
+use Sleak\\Parity\\View\\Component as ParityComponent;
 
 class {$name} extends ParityComponent
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Facades;
+namespace Sleak\Parity\Facades;
 
 use Illuminate\Support\Facades\Facade;
 

@@ -1,9 +1,9 @@
 <?php
 
-use Parity\Component;
-use Parity\Node;
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
 
 it('serializes alpine helpers and interpolates id placeholders', function () {
     $schema = Component::make('alpine-demo', tag: 'div')

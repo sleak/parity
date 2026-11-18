@@ -40,14 +40,14 @@ Serialized keys that stay stable across the authoring rename: `defaultSlot`, `na
 
 ## Authoring API
 
-Components implement `Parity\Contracts\Composable` (usually by extending `Parity\View\Component`, which uses the `ComposesMarkup` trait):
+Components implement `Sleak\Parity\Contracts\Composable` (usually by extending `Sleak\Parity\View\Component`, which uses the `ComposesMarkup` trait):
 
 ```php
 namespace App\View\Components\Ui;
 
-use Parity\Component;
-use Parity\Node;
-use Parity\View\Component as ParityComponent;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
+use Sleak\Parity\View\Component as ParityComponent;
 
 class Button extends ParityComponent
 {
@@ -264,7 +264,7 @@ Every component schema includes a `namedSlots` array auto-collected from the str
 Reference shared class maps from `config('parity.presets')` (published as `config/parity/presets.php`):
 
 ```php
-use Parity\Builders\ConditionBuilder;
+use Sleak\Parity\Builders\ConditionBuilder;
 
 Component::make('container')
     ->preset('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
@@ -418,11 +418,11 @@ Representative fixtures under `tests/Fixtures/Schemas/html-compositions.php` cov
 
 ## Errors and debug DX
 
-When `app.debug` / `parity.editor.debug` is on (PHP), or `window.parity.config.debug` is on (editor), unknown match outcome types throw `Parity\Exceptions\SchemaException` (component + path in the message). The editor `createComponent` path catches render errors and shows an in-block alert panel in debug mode instead of only logging to the console. Unclosed builders fail at `toSchema()` with the open builder names.
+When `app.debug` / `parity.editor.debug` is on (PHP), or `window.parity.config.debug` is on (editor), unknown match outcome types throw `Sleak\Parity\Exceptions\SchemaException` (component + path in the message). The editor `createComponent` path catches render errors and shows an in-block alert panel in debug mode instead of only logging to the console. Unclosed builders fail at `toSchema()` with the open builder names.
 
 ## Slot resolution
 
-Default and named slot insertion is handled by `Parity\Render\SlotResolver` (PHP), `resources/js/render/slotResolver.js` (editor), and `structure.blade.php` (frontend). All three share the same rules:
+Default and named slot insertion is handled by `Sleak\Parity\Render\SlotResolver` (PHP), `resources/js/render/slotResolver.js` (editor), and `structure.blade.php` (frontend). All three share the same rules:
 
 - A node is a default-slot target when `shouldRenderDefaultSlot()` is true: it matches `defaultSlot` (by path or key, or `slot.default`), has **no structure children**, and is not a RichText node.
 - Empty structure children (`[]` / `{}`) must **not** block slot rendering — only nodes with actual child elements in the schema tree count as having structure children.

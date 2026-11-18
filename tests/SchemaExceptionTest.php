@@ -1,8 +1,8 @@
 <?php
 
-use Parity\Exceptions\SchemaException;
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
+use Sleak\Parity\Exceptions\SchemaException;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
 
 it('formats schema exceptions with component and path', function () {
     $exception = new SchemaException('bad node', 'card', 'header.title');

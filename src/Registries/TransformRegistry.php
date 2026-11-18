@@ -1,8 +1,8 @@
 <?php
 
-namespace Parity\Registries;
+namespace Sleak\Parity\Registries;
 
-use Parity\Contracts\Host;
+use Sleak\Parity\Contracts\Host;
 
 class TransformRegistry
 {

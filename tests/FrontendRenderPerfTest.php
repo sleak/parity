@@ -1,10 +1,10 @@
 <?php
 
-use Parity\Component;
-use Parity\Host\WordPressHost;
-use Parity\Node;
-use Parity\Render\SchemaRenderer;
-use Parity\Tests\Fixtures\Components\ShellStructureTestComponent;
+use Sleak\Parity\Component;
+use Sleak\Parity\Host\WordPressHost;
+use Sleak\Parity\Node;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Tests\Fixtures\Components\ShellStructureTestComponent;
 
 it('reuses compose() schemas across component instances', function () {
     $first = new ShellStructureTestComponent;

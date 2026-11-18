@@ -1,8 +1,8 @@
 <?php
 
-namespace Parity\Builders;
+namespace Sleak\Parity\Builders;
 
-use Parity\Node;
+use Sleak\Parity\Node;
 
 /**
  * Fluent builder for nested component references.

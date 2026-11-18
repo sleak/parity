@@ -1,15 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Cache;
-use Parity\Config\ConfigCollector;
-use Parity\Schema\Version;
+use Sleak\Parity\Config\ConfigCollector;
+use Sleak\Parity\Schema\Version;
 
 beforeEach(function () {
     ConfigCollector::forgetCache();
 
     config([
         'parity.components.path' => __DIR__.'/Fixtures',
-        'parity.components.namespace' => 'Parity\\Tests\\Fixtures',
+        'parity.components.namespace' => 'Sleak\\Parity\\Tests\\Fixtures',
     ]);
 });
 
@@ -33,7 +33,7 @@ it('writes and hydrates schemas plus class map from cache', function () {
 
     expect($collector->get('shell-structure-test'))->toBeArray()
         ->and($collector->classFor('shell-structure-test'))->toBe(
-            'Parity\\Tests\\Fixtures\\Components\\ShellStructureTestComponent'
+            'Sleak\\Parity\\Tests\\Fixtures\\Components\\ShellStructureTestComponent'
         );
 });
 

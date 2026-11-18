@@ -1,7 +1,7 @@
 <?php
 
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
 
 it('renders button classes from schema', function () {
     $schema = require __DIR__.'/Fixtures/Schemas/button.php';

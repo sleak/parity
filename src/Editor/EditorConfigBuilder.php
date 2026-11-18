@@ -1,9 +1,9 @@
 <?php
 
-namespace Parity\Editor;
+namespace Sleak\Parity\Editor;
 
-use Parity\Config\ConfigCollector;
-use Parity\Contracts\Host;
+use Sleak\Parity\Config\ConfigCollector;
+use Sleak\Parity\Contracts\Host;
 
 class EditorConfigBuilder
 {

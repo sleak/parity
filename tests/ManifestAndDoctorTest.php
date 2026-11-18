@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\File;
-use Parity\Contracts\Host;
-use Parity\Host\LaravelHost;
-use Parity\Schema\Version;
-use Parity\Tests\Support\FakeHost;
+use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Host\LaravelHost;
+use Sleak\Parity\Schema\Version;
+use Sleak\Parity\Tests\Support\FakeHost;
 
 beforeEach(function () {
     $this->outputRelative = 'storage/framework/parity-tests/'.uniqid('run_', true);
@@ -12,7 +12,7 @@ beforeEach(function () {
 
     config([
         'parity.components.path' => __DIR__.'/Fixtures',
-        'parity.components.namespace' => 'Parity\\Tests\\Fixtures',
+        'parity.components.namespace' => 'Sleak\\Parity\\Tests\\Fixtures',
         'parity.editor.manifest_path' => $this->outputRelative.'/manifest.json',
     ]);
 });
@@ -39,7 +39,7 @@ it('writes a committed manifest with reflected constructor props', function () {
         ->and($manifest['components'])->toHaveKey('reflect-props-test')
         ->and($manifest['components']['reflect-props-test']['exportName'])->toBe('ReflectPropsTest')
         ->and($manifest['components']['reflect-props-test']['class'])->toBe(
-            'Parity\\Tests\\Fixtures\\Components\\ReflectPropsTestComponent'
+            'Sleak\\Parity\\Tests\\Fixtures\\Components\\ReflectPropsTestComponent'
         )
         ->and($manifest['components']['reflect-props-test']['props'])->toContain([
             'name' => 'size',
@@ -57,7 +57,7 @@ it('fails doctor when the manifest drifts from discovered schemas', function () 
         'components' => [
             'shell-structure-test' => [
                 'exportName' => 'ShellStructureTest',
-                'class' => 'Parity\\Tests\\Fixtures\\Components\\ShellStructureTestComponent',
+                'class' => 'Sleak\\Parity\\Tests\\Fixtures\\Components\\ShellStructureTestComponent',
                 'props' => [],
             ],
         ],

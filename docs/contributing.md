@@ -27,7 +27,7 @@ Golden fixtures live in `tests/Fixtures/`:
 |--------|----------|
 | `Schemas/` | Serialized component schemas (`Component::make(...)->toSchema()`) |
 | `Cases/` | Parity/structure case maps (`parity-cases.php`, `structure-cases.php`) |
-| `Components/` | PHP class fixtures under `Parity\Tests\Fixtures\Components` |
+| `Components/` | PHP class fixtures under `Sleak\Parity\Tests\Fixtures\Components` |
 
 PHPUnit compares PHP renderer output with the bundled JS renderer via `scripts/render-parity.mjs`:
 

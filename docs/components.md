@@ -4,14 +4,14 @@ Author schema-driven components with a static `compose()` method. One PHP defini
 
 ## Create a component
 
-Extend `Parity\View\Component` (or use the `ComposesMarkup` trait and implement `Composable`). Composition boots lazily — do **not** call `parent::__construct(...func_get_args())`.
+Extend `Sleak\Parity\View\Component` (or use the `ComposesMarkup` trait and implement `Composable`). Composition boots lazily — do **not** call `parent::__construct(...func_get_args())`.
 
 ```php
 namespace App\View\Components\Ui;
 
-use Parity\Component;
-use Parity\Node;
-use Parity\View\Component as ParityComponent;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
+use Sleak\Parity\View\Component as ParityComponent;
 
 class Button extends ParityComponent
 {

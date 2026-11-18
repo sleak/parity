@@ -1,21 +1,21 @@
 <?php
 
-namespace Parity\Providers;
+namespace Sleak\Parity\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Parity\Config\ConfigCollector;
-use Parity\Console\CacheCommand;
-use Parity\Console\ClearCommand;
-use Parity\Console\DoctorCommand;
-use Parity\Console\MakeCommand;
-use Parity\Console\ManifestCommand;
-use Parity\Console\SafelistCommand;
-use Parity\Contracts\Host;
-use Parity\Editor\EditorConfigBuilder;
-use Parity\Parity;
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
-use Parity\Support\HostResolver;
+use Sleak\Parity\Config\ConfigCollector;
+use Sleak\Parity\Console\CacheCommand;
+use Sleak\Parity\Console\ClearCommand;
+use Sleak\Parity\Console\DoctorCommand;
+use Sleak\Parity\Console\MakeCommand;
+use Sleak\Parity\Console\ManifestCommand;
+use Sleak\Parity\Console\SafelistCommand;
+use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Editor\EditorConfigBuilder;
+use Sleak\Parity\Parity;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Support\HostResolver;
 
 class ParityServiceProvider extends ServiceProvider
 {

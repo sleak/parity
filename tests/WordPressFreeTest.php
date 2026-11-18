@@ -1,8 +1,8 @@
 <?php
 
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
-use Parity\Support\ClassFactory;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Support\ClassFactory;
 
 it('renders schemas without wordpress escape helpers defined', function () {
     expect(function_exists('esc_attr'))->toBeFalse()

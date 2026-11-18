@@ -1,7 +1,7 @@
 <?php
 
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
 
 it('evaluates the extended condition operators', function () {
     $schema = require __DIR__.'/Fixtures/Schemas/conditions-operators.php';

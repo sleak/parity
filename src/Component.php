@@ -1,8 +1,8 @@
 <?php
 
-namespace Parity;
+namespace Sleak\Parity;
 
-use Parity\Schema\SlotCollector;
+use Sleak\Parity\Schema\SlotCollector;
 
 final class Component extends Node
 {

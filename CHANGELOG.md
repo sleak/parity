@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The package name is `sleak/parity`. The PHP namespace is `Sleak\Parity`. `@parity` and `window.parity` are unchanged.
+
 ## [1.1.2] - 2026-11-17
 
 ### Fixed
@@ -87,7 +91,7 @@ Frontend Blade rendering of deeply nested component trees. Measured on a `button
 ### Fixed
 
 - Rename `tests/fixtures` to `tests/Fixtures` so PSR-4 class fixtures load on Linux CI
-- Correct bare-Laravel smoke import to `Parity\Component`
+- Correct bare-Laravel smoke import to `Sleak\Parity\Component`
 - Disable Composer advisory blocking in CI so matrix installs can resolve Laravel versions with published advisories
 
 ## [1.0.2] - 2026-07-27
@@ -113,9 +117,9 @@ Initial public release. Schema version **1.0**.
 
 ### Added
 
-- Schema-driven components with a static `compose()` API (`Parity\View\Component`, `ComposesMarkup`, `Composable`)
+- Schema-driven components with a static `compose()` API (`Sleak\Parity\View\Component`, `ComposesMarkup`, `Composable`)
 - PHP and Gutenberg renderers kept at parity, with coverage enforced from the JSON Schema
-- Host adapters: `LaravelHost` and `WordPressHost` behind `Parity\Contracts\Host`
+- Host adapters: `LaravelHost` and `WordPressHost` behind `Sleak\Parity\Contracts\Host`
 - First-party Vite plugin (`vite.js`) resolving `@parity/runtime`, `@parity/components`, and `@parity/canvas`
 - Canvas helpers: `bridgeCanvasConfig()`, opt-in `bootAlpine()`
 - Commands: `parity:make`, `parity:manifest`, `parity:safelist`, `parity:cache`, `parity:clear`, `parity:doctor`

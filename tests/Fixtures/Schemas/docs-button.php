@@ -4,8 +4,8 @@
  * Schema authored to match the worked example in docs/components.md.
  */
 
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 return Component::make('button', tag: 'button')
     ->linkable('link')

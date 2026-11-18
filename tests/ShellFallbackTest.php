@@ -2,11 +2,11 @@
 
 use Illuminate\Support\HtmlString;
 use Illuminate\View\ComponentAttributeBag;
-use Parity\Tests\Fixtures\Components\ShellLinkableTestComponent;
-use Parity\Tests\Fixtures\Components\ShellOverrideTestComponent;
-use Parity\Tests\Fixtures\Components\ShellSlotTestComponent;
-use Parity\Tests\Fixtures\Components\ShellStructureTestComponent;
-use Parity\View\Component as ParityComponent;
+use Sleak\Parity\Tests\Fixtures\Components\ShellLinkableTestComponent;
+use Sleak\Parity\Tests\Fixtures\Components\ShellOverrideTestComponent;
+use Sleak\Parity\Tests\Fixtures\Components\ShellSlotTestComponent;
+use Sleak\Parity\Tests\Fixtures\Components\ShellStructureTestComponent;
+use Sleak\Parity\View\Component as ParityComponent;
 
 beforeEach(function () {
     $this->app['config']->set('view.paths', [

@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Support;
+namespace Sleak\Parity\Support;
 
 final class Html
 {

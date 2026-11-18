@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Schema;
+namespace Sleak\Parity\Schema;
 
 final class Version
 {

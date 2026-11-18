@@ -1,14 +1,14 @@
 <?php
 
-namespace Parity\Console;
+namespace Sleak\Parity\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
-use Parity\Config\ConfigCollector;
-use Parity\Contracts\Host;
-use Parity\Editor\EditorConfigBuilder;
-use Parity\Schema\Version;
-use Parity\Support\ComponentReflector;
+use Sleak\Parity\Config\ConfigCollector;
+use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Editor\EditorConfigBuilder;
+use Sleak\Parity\Schema\Version;
+use Sleak\Parity\Support\ComponentReflector;
 
 class ManifestCommand extends Command
 {

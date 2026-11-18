@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Render;
+namespace Sleak\Parity\Render;
 
 final class SlotResolver
 {

@@ -101,7 +101,7 @@ jobs:
               working-directory: app
               run: |
                   composer config repositories.parity path ../parity
-                  composer require adamalexandersson/parity:@dev --no-interaction
+                  composer require sleak/parity:@dev --no-interaction
 
             - name: Render a component without WordPress
               working-directory: app
@@ -112,8 +112,8 @@ jobs:
 
                   namespace App\View\Components;
 
-                  use Parity\Component;
-                  use Parity\View\Component as ParityComponent;
+                  use Sleak\Parity\Component;
+                  use Sleak\Parity\View\Component as ParityComponent;
 
                   class ParitySmoke extends ParityComponent
                   {

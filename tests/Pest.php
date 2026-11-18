@@ -2,8 +2,8 @@
 
 use Illuminate\Config\Repository;
 use Illuminate\Container\Container;
-use Parity\Support\ClassNameGenerator;
-use Parity\Tests\TestCase;
+use Sleak\Parity\Support\ClassNameGenerator;
+use Sleak\Parity\Tests\TestCase;
 
 /*
 |--------------------------------------------------------------------------

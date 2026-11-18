@@ -1,9 +1,9 @@
 <?php
 
-namespace Parity\WordPress;
+namespace Sleak\Parity\WordPress;
 
-use Parity\Contracts\Host;
-use Parity\Editor\EditorConfigBuilder;
+use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Editor\EditorConfigBuilder;
 
 class EditorAssets
 {
@@ -69,7 +69,7 @@ class EditorAssets
     protected function scriptPath(): string
     {
         $relative = config('parity.editor.script_path', 'dist/parity.js');
-        $vendorRelative = 'vendor/adamalexandersson/parity/'.$relative;
+        $vendorRelative = 'vendor/sleak/parity/'.$relative;
         $themePath = $this->host->path($vendorRelative);
 
         if (file_exists($themePath)) {

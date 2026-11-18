@@ -1,8 +1,8 @@
 <?php
 
-use Parity\Component;
-use Parity\Node;
-use Parity\Schema\SlotCollector;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
+use Sleak\Parity\Schema\SlotCollector;
 
 it('collects named slots from the schema tree', function () {
     $schema = Component::make('card', tag: 'div')

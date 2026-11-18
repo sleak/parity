@@ -1,7 +1,7 @@
 <?php
 
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 return Component::make('component-ref-demo', tag: 'div')
     ->children([

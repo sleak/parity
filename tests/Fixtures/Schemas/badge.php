@@ -1,7 +1,7 @@
 <?php
 
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 return Component::make('badge', tag: 'span')
     ->classes('inline-flex items-center justify-center font-medium')

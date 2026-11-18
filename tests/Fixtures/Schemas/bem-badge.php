@@ -1,7 +1,7 @@
 <?php
 
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 return Component::make('status-badge')
     ->block('badge')

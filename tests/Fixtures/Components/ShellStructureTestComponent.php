@@ -1,10 +1,10 @@
 <?php
 
-namespace Parity\Tests\Fixtures\Components;
+namespace Sleak\Parity\Tests\Fixtures\Components;
 
-use Parity\Component;
-use Parity\Node;
-use Parity\View\Component as ParityComponent;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
+use Sleak\Parity\View\Component as ParityComponent;
 
 class ShellStructureTestComponent extends ParityComponent
 {

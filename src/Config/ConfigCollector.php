@@ -1,12 +1,12 @@
 <?php
 
-namespace Parity\Config;
+namespace Sleak\Parity\Config;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
-use Parity\Contracts\Composable;
-use Parity\Contracts\Host;
-use Parity\Schema\Version;
+use Sleak\Parity\Contracts\Composable;
+use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Schema\Version;
 use ReflectionClass;
 
 class ConfigCollector

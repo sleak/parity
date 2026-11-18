@@ -1,8 +1,8 @@
 <?php
 
-namespace Parity\Support\ClassStrategies;
+namespace Sleak\Parity\Support\ClassStrategies;
 
-use Parity\Contracts\ClassStrategy;
+use Sleak\Parity\Contracts\ClassStrategy;
 use TailwindMerge\Support\Config;
 use TailwindMerge\TailwindMerge;
 

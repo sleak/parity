@@ -1,8 +1,8 @@
 <?php
 
-use Parity\Contracts\Host;
-use Parity\Host\LaravelHost;
-use Parity\Providers\WordPressServiceProvider;
+use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Host\LaravelHost;
+use Sleak\Parity\Providers\WordPressServiceProvider;
 
 it('binds the laravel host outside wordpress', function () {
     expect(app(Host::class))->toBeInstanceOf(LaravelHost::class)

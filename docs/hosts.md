@@ -1,6 +1,6 @@
 # Hosts
 
-Parity talks to the surrounding framework through `Parity\Contracts\Host`. Two adapters ship in the package; resolution is automatic.
+Parity talks to the surrounding framework through `Sleak\Parity\Contracts\Host`. Two adapters ship in the package; resolution is automatic.
 
 ## Contract
 
@@ -36,7 +36,7 @@ interface Host
 | `escUrl` | Passthrough | `esc_url()` |
 | `filter` | In-memory `listen()` | `apply_filters()` |
 | `path` | `base_path()` | `get_theme_file_path()` |
-| `url` | `asset()` | Theme `vendor/adamalexandersson/parity/…` URI, else `plugins_url()` |
+| `url` | `asset()` | Theme `vendor/sleak/parity/…` URI, else `plugins_url()` |
 | `isDebug` | `config('app.debug')` | `SCRIPT_DEBUG` |
 | `shouldAutoDiscover` | Always true | Console or `is_admin()` (not public frontend) |
 
@@ -44,7 +44,7 @@ interface Host
 
 On WordPress, `EditorAssets` resolves the precompiled bundle at:
 
-1. `vendor/adamalexandersson/parity/dist/parity.js` via the host `path()`
+1. `vendor/sleak/parity/dist/parity.js` via the host `path()`
 2. Package root `dist/parity.js` (dev / direct clone)
 
 The script version is a content hash of that file so cache busting survives deploys that rewrite mtimes. Override the public URL with the `parity/editor/script_url` filter.

@@ -1,6 +1,6 @@
 <?php
 
-use Parity\Concerns\EvaluatesConditions;
+use Sleak\Parity\Concerns\EvaluatesConditions;
 
 class ConditionHarness
 {

@@ -1,9 +1,9 @@
 <?php
 
-namespace Parity\Tests;
+namespace Sleak\Parity\Tests;
 
 use Orchestra\Testbench\TestCase as BaseTestCase;
-use Parity\Providers\ParityServiceProvider;
+use Sleak\Parity\Providers\ParityServiceProvider;
 
 abstract class TestCase extends BaseTestCase
 {

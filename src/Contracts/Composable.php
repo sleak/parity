@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Contracts;
+namespace Sleak\Parity\Contracts;
 
 interface Composable
 {

@@ -22,7 +22,7 @@ Transforms cast prop values before they land on attributes or styles. Built-in c
 Use the facade from any service provider that boots with your app (an integration `Init.php`, `AppServiceProvider`, and so on):
 
 ```php
-use Parity\Facades\Parity;
+use Sleak\Parity\Facades\Parity;
 
 public function boot(): void
 {

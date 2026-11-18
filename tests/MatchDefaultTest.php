@@ -1,8 +1,8 @@
 <?php
 
-use Parity\Component;
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
+use Sleak\Parity\Component;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
 
 it('matches null theme color to an explicit default case', function () {
     $schema = Component::make('card', tag: 'div')

@@ -1,12 +1,12 @@
 <?php
 
-namespace Parity\View;
+namespace Sleak\Parity\View;
 
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component as BladeComponent;
-use Parity\Concerns\ComposesMarkup;
-use Parity\Contracts\Composable;
+use Sleak\Parity\Concerns\ComposesMarkup;
+use Sleak\Parity\Contracts\Composable;
 
 /**
  * Thin convenience base for the common case.

@@ -1,11 +1,11 @@
 <?php
 
-namespace Parity;
+namespace Sleak\Parity;
 
 use Illuminate\Contracts\Foundation\Application;
-use Parity\Config\ConfigCollector;
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
+use Sleak\Parity\Config\ConfigCollector;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
 
 class Parity
 {

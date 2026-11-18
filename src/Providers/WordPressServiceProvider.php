@@ -1,9 +1,9 @@
 <?php
 
-namespace Parity\Providers;
+namespace Sleak\Parity\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Parity\WordPress\EditorAssets;
+use Sleak\Parity\WordPress\EditorAssets;
 
 class WordPressServiceProvider extends ServiceProvider
 {

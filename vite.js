@@ -3,7 +3,7 @@
  *
  * Usage in a consuming project:
  *
- *   import parity from './vendor/adamalexandersson/parity/vite.js';
+ *   import parity from './vendor/sleak/parity/vite.js';
  *   export default defineConfig({ plugins: [parity()] });
  */
 

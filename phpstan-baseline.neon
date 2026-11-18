@@ -1,157 +1,157 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Property Parity\\Builders\\AttrBuilder\:\:\$condition type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Builders\\AttrBuilder\:\:\$condition type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Builders/AttrBuilder.php
 
 		-
-			message: '#^Method Parity\\Builders\\ConditionBuilder\:\:in\(\) has parameter \$value with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Builders\\ConditionBuilder\:\:in\(\) has parameter \$value with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Builders/ConditionBuilder.php
 
 		-
-			message: '#^Method Parity\\Builders\\ConditionBuilder\:\:notIn\(\) has parameter \$value with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Builders\\ConditionBuilder\:\:notIn\(\) has parameter \$value with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Builders/ConditionBuilder.php
 
 		-
-			message: '#^Method Parity\\Builders\\ConditionBuilder\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Builders\\ConditionBuilder\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Builders/ConditionBuilder.php
 
 		-
-			message: '#^Method Parity\\Builders\\MatchBuilder\:\:__construct\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Builders\\MatchBuilder\:\:__construct\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Builders/MatchBuilder.php
 
 		-
-			message: '#^Property Parity\\Builders\\MatchBuilder\:\:\$condition type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Builders\\MatchBuilder\:\:\$condition type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Builders/MatchBuilder.php
 
 		-
-			message: '#^Property Parity\\Builders\\StyleBuilder\:\:\$condition type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Builders\\StyleBuilder\:\:\$condition type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Builders/StyleBuilder.php
 
 		-
-			message: '#^Method Parity\\Component\:\:toSchema\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Component\:\:toSchema\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Component.php
 
 		-
-			message: '#^Property Parity\\Component\:\:\$linkable type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Component\:\:\$linkable type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Component.php
 
 		-
-			message: '#^Trait Parity\\Concerns\\ComposesMarkup has PHPDoc tag @method for method compose\(\) return type with no value type specified in iterable type array\.$#'
+			message: '#^Trait Sleak\\Parity\\Concerns\\ComposesMarkup has PHPDoc tag @method for method compose\(\) return type with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Concerns/ComposesMarkup.php
 
 		-
-			message: '#^Method Parity\\Config\\ConfigCollector\:\:get\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Config\\ConfigCollector\:\:get\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Config/ConfigCollector.php
 
 		-
-			message: '#^Method Parity\\Config\\ConfigCollector\:\:register\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Config\\ConfigCollector\:\:register\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Config/ConfigCollector.php
 
 		-
-			message: '#^Method Parity\\Console\\SafelistCommand\:\:collectPresetClasses\(\) has parameter \$classes with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Console\\SafelistCommand\:\:collectPresetClasses\(\) has parameter \$classes with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Console/SafelistCommand.php
 
 		-
-			message: '#^Method Parity\\Console\\SafelistCommand\:\:extractFromPreset\(\) has parameter \$classes with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Console\\SafelistCommand\:\:extractFromPreset\(\) has parameter \$classes with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Console/SafelistCommand.php
 
 		-
-			message: '#^Method Parity\\Console\\SafelistCommand\:\:extractFromSchema\(\) has parameter \$classes with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Console\\SafelistCommand\:\:extractFromSchema\(\) has parameter \$classes with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Console/SafelistCommand.php
 
 		-
-			message: '#^Method Parity\\Node\:\:attrs\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Node\:\:attrs\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Method Parity\\Node\:\:classes\(\) should return \$this\(Parity\\Node\) but returns static\(Parity\\Node\)\.$#'
+			message: '#^Method Sleak\\Parity\\Node\:\:classes\(\) should return \$this\(Sleak\\Parity\\Node\) but returns static\(Sleak\\Parity\\Node\)\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Method Parity\\Node\:\:preset\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Node\:\:preset\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Method Parity\\Node\:\:pushAttribute\(\) has parameter \$attribute with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Node\:\:pushAttribute\(\) has parameter \$attribute with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Method Parity\\Node\:\:pushMatch\(\) has parameter \$match with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Node\:\:pushMatch\(\) has parameter \$match with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Method Parity\\Node\:\:pushStyle\(\) has parameter \$style with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Node\:\:pushStyle\(\) has parameter \$style with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Method Parity\\Node\:\:richText\(\) has parameter \$allowedFormats with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Node\:\:richText\(\) has parameter \$allowedFormats with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Method Parity\\Node\:\:toSchema\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Node\:\:toSchema\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Property Parity\\Node\:\:\$hiddenWhen type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Node\:\:\$hiddenWhen type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Property Parity\\Node\:\:\$richTextConfig type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Node\:\:\$richTextConfig type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
 
 		-
-			message: '#^Property Parity\\Node\:\:\$visibleWhen type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Node\:\:\$visibleWhen type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Node.php
@@ -163,199 +163,199 @@ parameters:
 			path: src/Node.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:applyAttributes\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:applyAttributes\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:applyClassRules\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:applyClassRules\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:applyMatches\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:applyMatches\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:applyPresetMatch\(\) has parameter \$match with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:applyPresetMatch\(\) has parameter \$match with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:applyPresetMatch\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:applyPresetMatch\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:applyStyles\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:applyStyles\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:evaluateAllCondition\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:evaluateAllCondition\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:evaluateAnyCondition\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:evaluateAnyCondition\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:evaluateCondition\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:evaluateCondition\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:findMatchCase\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:findMatchCase\(\) has parameter \$values with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:findMatchCase\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:findMatchCase\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:lookupValue\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:lookupValue\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:renderComponentAttributes\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:renderComponentAttributes\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:renderComponentAttributes\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:renderComponentAttributes\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:renderNode\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:renderNode\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:renderNode\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:renderNode\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:renderStructure\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:renderStructure\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:renderStructure\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:renderStructure\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SchemaRenderer\:\:shouldRenderNode\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:shouldRenderNode\(\) has parameter \$props with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Parity\\Render\\SlotResolver\:\:shouldSkipNamedSlotNode\(\) has parameter \$namedSlotProps with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Render\\SlotResolver\:\:shouldSkipNamedSlotNode\(\) has parameter \$namedSlotProps with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Render/SlotResolver.php
 
 		-
-			message: '#^Method Parity\\Schema\\SlotCollector\:\:collect\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Schema\\SlotCollector\:\:collect\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Schema/SlotCollector.php
 
 		-
-			message: '#^Method Parity\\Schema\\SlotCollector\:\:defaultSlotPath\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Schema\\SlotCollector\:\:defaultSlotPath\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Schema/SlotCollector.php
 
 		-
-			message: '#^Method Parity\\Schema\\SlotCollector\:\:walk\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Schema\\SlotCollector\:\:walk\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Schema/SlotCollector.php
 
 		-
-			message: '#^Method Parity\\Schema\\SlotCollector\:\:walkDefault\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Schema\\SlotCollector\:\:walkDefault\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Schema/SlotCollector.php
 
 		-
-			message: '#^Method Parity\\Support\\AttributeFactory\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Support\\AttributeFactory\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Support/AttributeFactory.php
 
 		-
-			message: '#^Property Parity\\Support\\AttributeFactory\:\:\$attributes type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Support\\AttributeFactory\:\:\$attributes type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Support/AttributeFactory.php
 
 		-
-			message: '#^Method Parity\\Support\\ClassFactory\:\:add\(\) has parameter \$class with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Support\\ClassFactory\:\:add\(\) has parameter \$class with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Support/ClassFactory.php
 
 		-
-			message: '#^Method Parity\\Support\\ClassFactory\:\:apply\(\) has parameter \$class with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Support\\ClassFactory\:\:apply\(\) has parameter \$class with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Support/ClassFactory.php
 
 		-
-			message: '#^Property Parity\\Support\\ClassFactory\:\:\$classes type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Support\\ClassFactory\:\:\$classes type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Support/ClassFactory.php
 
 		-
-			message: '#^Method Parity\\Support\\InlineStyleFactory\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\Support\\InlineStyleFactory\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Support/InlineStyleFactory.php
 
 		-
-			message: '#^Property Parity\\Support\\InlineStyleFactory\:\:\$styles type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sleak\\Parity\\Support\\InlineStyleFactory\:\:\$styles type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Support/InlineStyleFactory.php
 
 		-
-			message: '#^Method Parity\\View\\Component\:\:resolveNamedSlots\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\View\\Component\:\:resolveNamedSlots\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/View/Component.php
 
 		-
-			message: '#^Method Parity\\View\\Component\:\:shouldRenderElement\(\) has parameter \$structure with no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\View\\Component\:\:shouldRenderElement\(\) has parameter \$structure with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/View/Component.php
@@ -391,7 +391,7 @@ parameters:
 			path: src/WordPress/EditorAssets.php
 
 		-
-			message: '#^Method Parity\\WordPress\\EditorAssets\:\:injectIframeConfig\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sleak\\Parity\\WordPress\\EditorAssets\:\:injectIframeConfig\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/WordPress/EditorAssets.php

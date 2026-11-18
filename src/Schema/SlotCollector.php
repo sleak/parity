@@ -1,8 +1,8 @@
 <?php
 
-namespace Parity\Schema;
+namespace Sleak\Parity\Schema;
 
-use Parity\Exceptions\SchemaException;
+use Sleak\Parity\Exceptions\SchemaException;
 
 final class SlotCollector
 {

@@ -1,9 +1,9 @@
 <?php
 
-namespace Parity\Console;
+namespace Sleak\Parity\Console;
 
 use Illuminate\Console\Command;
-use Parity\Config\ConfigCollector;
+use Sleak\Parity\Config\ConfigCollector;
 
 class CacheCommand extends Command
 {

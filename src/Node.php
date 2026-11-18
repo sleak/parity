@@ -1,14 +1,14 @@
 <?php
 
-namespace Parity;
+namespace Sleak\Parity;
 
-use Parity\Builders\AttrBuilder;
-use Parity\Builders\ConditionBuilder;
-use Parity\Builders\EmbedBuilder;
-use Parity\Builders\MatchBuilder;
-use Parity\Builders\StyleBuilder;
-use Parity\Exceptions\SchemaException;
-use Parity\Schema\Version;
+use Sleak\Parity\Builders\AttrBuilder;
+use Sleak\Parity\Builders\ConditionBuilder;
+use Sleak\Parity\Builders\EmbedBuilder;
+use Sleak\Parity\Builders\MatchBuilder;
+use Sleak\Parity\Builders\StyleBuilder;
+use Sleak\Parity\Exceptions\SchemaException;
+use Sleak\Parity\Schema\Version;
 
 /**
  * Fluent schema node builder.

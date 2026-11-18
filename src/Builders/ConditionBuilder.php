@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Builders;
+namespace Sleak\Parity\Builders;
 
 final class ConditionBuilder
 {

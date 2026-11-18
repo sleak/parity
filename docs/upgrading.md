@@ -7,7 +7,7 @@ Parity-to-Parity versioning. For migrating a Sleak theme off the old `BaseCompon
 | Version | What it covers |
 |---------|----------------|
 | **Package** | Semver on the PHP and JS API: builder methods, config keys, service contracts, host adapters, published files |
-| **Schema** (`Parity\Schema\Version::CURRENT`, currently `1.0`) | The serialized schema contract consumed by the editor runtime |
+| **Schema** (`Sleak\Parity\Schema\Version::CURRENT`, currently `1.0`) | The serialized schema contract consumed by the editor runtime |
 
 Every serialized component includes `schemaVersion: "1.0"`.
 

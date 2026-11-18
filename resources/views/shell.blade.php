@@ -1,5 +1,5 @@
 @php
-    use Parity\Support\Html;
+    use Sleak\Parity\Support\Html;
 
     $isVoid = Html::isVoid($element ?? null);
 @endphp

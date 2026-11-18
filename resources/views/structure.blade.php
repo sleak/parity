@@ -1,6 +1,6 @@
 @php
-    use Parity\Render\SlotResolver;
-    use Parity\Support\Html;
+    use Sleak\Parity\Render\SlotResolver;
+    use Sleak\Parity\Support\Html;
 
     $namedSlots = $namedSlots ?? [];
     $props = $props ?? [];

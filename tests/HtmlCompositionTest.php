@@ -1,8 +1,8 @@
 <?php
 
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
-use Parity\Support\Html;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Support\Html;
 
 it('renders form media table and microdata structure attributes', function () {
     $compositions = require __DIR__.'/Fixtures/Schemas/html-compositions.php';

@@ -1,8 +1,8 @@
 <?php
 
-use Parity\Support\ClassFactory;
-use Parity\Support\ClassStrategies\PassthroughClassStrategy;
-use Parity\Support\ClassStrategies\TailwindClassStrategy;
+use Sleak\Parity\Support\ClassFactory;
+use Sleak\Parity\Support\ClassStrategies\PassthroughClassStrategy;
+use Sleak\Parity\Support\ClassStrategies\TailwindClassStrategy;
 use TailwindMerge\Support\Config;
 
 it('merges conflicting utilities with the tailwind strategy', function () {

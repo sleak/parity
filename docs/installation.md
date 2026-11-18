@@ -5,7 +5,7 @@ Four steps. Laravel gets Blade only; Sage / Acorn also gets the Gutenberg editor
 ## 1. Require the package
 
 ```bash
-composer require adamalexandersson/parity
+composer require sleak/parity
 ```
 
 This also installs `gehrisandro/tailwind-merge-php`, which the default `tailwind` class strategy needs. Set `parity.classes.strategy` to `passthrough` if you do not want merge behaviour.
@@ -34,7 +34,7 @@ wp acorn vendor:publish --tag=parity-presets
 One plugin line replaces manual aliases and generated export files:
 
 ```js
-import parity from './vendor/adamalexandersson/parity/vite.js';
+import parity from './vendor/sleak/parity/vite.js';
 
 export default defineConfig({
     plugins: [
@@ -60,6 +60,6 @@ Import components as `import { Card } from '@parity/components'`. The plugin ser
 
 ## 4. Write components
 
-Create classes under `app/View/Components` that extend `Parity\View\Component` (or use `ComposesMarkup`) and implement `compose()`. Register host-specific transforms in your own service provider. On WordPress, depend on the `parity` script handle when enqueueing the block editor bundle.
+Create classes under `app/View/Components` that extend `Sleak\Parity\View\Component` (or use `ComposesMarkup`) and implement `compose()`. Register host-specific transforms in your own service provider. On WordPress, depend on the `parity` script handle when enqueueing the block editor bundle.
 
 That is the full install. See [editor.md](editor.md) for canvas helpers (`@parity/canvas`), Alpine policy, and icon resolvers.

@@ -2,10 +2,10 @@
 
 use Illuminate\Config\Repository;
 use Illuminate\Container\Container;
-use Parity\Component;
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
-use Parity\Support\ClassFactory;
+use Sleak\Parity\Component;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Support\ClassFactory;
 
 beforeEach(function () {
     $container = Container::getInstance();

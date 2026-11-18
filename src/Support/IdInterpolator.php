@@ -1,8 +1,8 @@
 <?php
 
-namespace Parity\Support;
+namespace Sleak\Parity\Support;
 
-use Parity\Exceptions\SchemaException;
+use Sleak\Parity\Exceptions\SchemaException;
 
 final class IdInterpolator
 {

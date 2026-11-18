@@ -1,6 +1,6 @@
 <?php
 
-use Parity\Schema\SchemaValidator;
+use Sleak\Parity\Schema\SchemaValidator;
 
 /**
  * @return array<string, array<string, bool>>

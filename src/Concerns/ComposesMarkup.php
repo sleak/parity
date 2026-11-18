@@ -1,13 +1,13 @@
 <?php
 
-namespace Parity\Concerns;
+namespace Sleak\Parity\Concerns;
 
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
-use Parity\Config\ConfigCollector;
-use Parity\Contracts\Composable;
-use Parity\Render\SchemaRenderer;
-use Parity\Schema\SlotCollector;
+use Sleak\Parity\Config\ConfigCollector;
+use Sleak\Parity\Contracts\Composable;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Schema\SlotCollector;
 
 /**
  * Schema-driven markup composition for Blade components.

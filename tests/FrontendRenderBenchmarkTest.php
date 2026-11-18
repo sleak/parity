@@ -1,9 +1,9 @@
 <?php
 
-use Parity\Render\SchemaRenderer;
-use Parity\Support\ClassStrategies\TailwindClassStrategy;
-use Parity\Tests\Fixtures\Components\ShellStructureTestComponent;
-use Parity\Tests\TestCase;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Support\ClassStrategies\TailwindClassStrategy;
+use Sleak\Parity\Tests\Fixtures\Components\ShellStructureTestComponent;
+use Sleak\Parity\Tests\TestCase;
 
 pest()->extend(TestCase::class);
 

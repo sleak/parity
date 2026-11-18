@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Support;
+namespace Sleak\Parity\Support;
 
 /**
  * Generates BEM / kebab / state class tokens from schema naming rules.

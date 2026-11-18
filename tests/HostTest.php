@@ -1,9 +1,9 @@
 <?php
 
-use Parity\Host\LaravelHost;
-use Parity\Host\WordPressHost;
-use Parity\Support\HostResolver;
-use Parity\Tests\Support\FakeHost;
+use Sleak\Parity\Host\LaravelHost;
+use Sleak\Parity\Host\WordPressHost;
+use Sleak\Parity\Support\HostResolver;
+use Sleak\Parity\Tests\Support\FakeHost;
 
 it('resolves laravel host by default outside wordpress', function () {
     expect(HostResolver::resolve('laravel'))->toBeInstanceOf(LaravelHost::class)

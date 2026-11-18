@@ -5,8 +5,8 @@
  * compounds, is/has states, and element-scoped children.
  */
 
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 return Component::make('bem-button', tag: 'button')
     ->block('button')

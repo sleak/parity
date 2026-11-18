@@ -1,5 +1,5 @@
 {
-    "name": "adamalexandersson/parity",
+    "name": "sleak/parity",
     "type": "package",
     "description": "Schema-driven cross-runtime components for Laravel Blade and WordPress Gutenberg",
     "license": "MIT",
@@ -11,12 +11,12 @@
     ],
     "autoload": {
         "psr-4": {
-            "Parity\\": "src/"
+            "Sleak\\Parity\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Parity\\Tests\\": "tests/"
+            "Sleak\\Parity\\Tests\\": "tests/"
         }
     },
     "require": {
@@ -31,18 +31,18 @@
     "extra": {
         "acorn": {
             "providers": [
-                "Parity\\Providers\\ParityServiceProvider"
+                "Sleak\\Parity\\Providers\\ParityServiceProvider"
             ],
             "aliases": {
-                "Parity": "Parity\\Facades\\Parity"
+                "Parity": "Sleak\\Parity\\Facades\\Parity"
             }
         },
         "laravel": {
             "providers": [
-                "Parity\\Providers\\ParityServiceProvider"
+                "Sleak\\Parity\\Providers\\ParityServiceProvider"
             ],
             "aliases": {
-                "Parity": "Parity\\Facades\\Parity"
+                "Parity": "Sleak\\Parity\\Facades\\Parity"
             }
         }
     },

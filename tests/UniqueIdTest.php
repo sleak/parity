@@ -1,8 +1,8 @@
 <?php
 
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
-use Parity\Support\InstanceIds;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
+use Sleak\Parity\Support\InstanceIds;
 
 it('generates deterministic unique ids and id refs', function () {
     $schema = require __DIR__.'/Fixtures/Schemas/unique-id-a11y.php';

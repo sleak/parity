@@ -1,8 +1,8 @@
 <?php
 
-namespace Parity\Host;
+namespace Sleak\Parity\Host;
 
-use Parity\Contracts\Host;
+use Sleak\Parity\Contracts\Host;
 
 class LaravelHost implements Host
 {

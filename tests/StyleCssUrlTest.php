@@ -1,7 +1,7 @@
 <?php
 
-use Parity\Registries\TransformRegistry;
-use Parity\Render\SchemaRenderer;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Render\SchemaRenderer;
 
 it('wraps a resolved background image url in css url()', function () {
     $transforms = new TransformRegistry;

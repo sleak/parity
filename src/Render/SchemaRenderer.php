@@ -1,18 +1,18 @@
 <?php
 
-namespace Parity\Render;
+namespace Sleak\Parity\Render;
 
-use Parity\Concerns\EvaluatesConditions;
-use Parity\Contracts\ClassStrategy;
-use Parity\Contracts\Host;
-use Parity\Exceptions\SchemaException;
-use Parity\Registries\TransformRegistry;
-use Parity\Support\AttributeFactory;
-use Parity\Support\ClassFactory;
-use Parity\Support\ClassNameGenerator;
-use Parity\Support\IdInterpolator;
-use Parity\Support\InlineStyleFactory;
-use Parity\Support\InstanceIds;
+use Sleak\Parity\Concerns\EvaluatesConditions;
+use Sleak\Parity\Contracts\ClassStrategy;
+use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Exceptions\SchemaException;
+use Sleak\Parity\Registries\TransformRegistry;
+use Sleak\Parity\Support\AttributeFactory;
+use Sleak\Parity\Support\ClassFactory;
+use Sleak\Parity\Support\ClassNameGenerator;
+use Sleak\Parity\Support\IdInterpolator;
+use Sleak\Parity\Support\InlineStyleFactory;
+use Sleak\Parity\Support\InstanceIds;
 
 class SchemaRenderer
 {

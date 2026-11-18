@@ -51,7 +51,7 @@ Schema files return `Component::make(...)->toSchema()`.
 3. Add the expected snapshot in the test's `expectedClassSnapshots()` / `expectedStructures()` map.
 4. Run `composer test:parity`. Coverage picks up new casts, operators, and modes automatically — missing features fail `ParityCoverageTest`.
 
-PHP class fixtures used by shell/reflector tests live in `tests/Fixtures/Components/` (`Parity\Tests\Fixtures\Components`).
+PHP class fixtures used by shell/reflector tests live in `tests/Fixtures/Components/` (`Sleak\Parity\Tests\Fixtures\Components`).
 
 ## Vitest
 

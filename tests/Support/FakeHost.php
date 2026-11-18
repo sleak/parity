@@ -1,8 +1,8 @@
 <?php
 
-namespace Parity\Tests\Support;
+namespace Sleak\Parity\Tests\Support;
 
-use Parity\Contracts\Host;
+use Sleak\Parity\Contracts\Host;
 
 class FakeHost implements Host
 {

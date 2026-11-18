@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Exceptions;
+namespace Sleak\Parity\Exceptions;
 
 use RuntimeException;
 

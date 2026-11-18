@@ -1,11 +1,11 @@
 <?php
 
-namespace Parity\Support;
+namespace Sleak\Parity\Support;
 
-use Parity\Contracts\ClassStrategy;
-use Parity\Contracts\Host;
-use Parity\Support\ClassStrategies\PassthroughClassStrategy;
-use Parity\Support\ClassStrategies\TailwindClassStrategy;
+use Sleak\Parity\Contracts\ClassStrategy;
+use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Support\ClassStrategies\PassthroughClassStrategy;
+use Sleak\Parity\Support\ClassStrategies\TailwindClassStrategy;
 
 final class ClassFactory
 {

@@ -1,6 +1,6 @@
 <?php
 
-use Parity\Support\AttributeFactory;
+use Sleak\Parity\Support\AttributeFactory;
 
 it('accepts safe attribute names', function () {
     expect(AttributeFactory::isValidName('href'))->toBeTrue()

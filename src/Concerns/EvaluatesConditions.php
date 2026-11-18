@@ -1,6 +1,6 @@
 <?php
 
-namespace Parity\Concerns;
+namespace Sleak\Parity\Concerns;
 
 trait EvaluatesConditions
 {

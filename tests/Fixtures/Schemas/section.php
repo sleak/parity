@@ -1,7 +1,7 @@
 <?php
 
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 return Component::make('section', tag: 'section')
     ->classes('relative overflow-x-clip')

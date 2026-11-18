@@ -1,6 +1,6 @@
 <?php
 
-use Parity\Schema\SchemaValidator;
+use Sleak\Parity\Schema\SchemaValidator;
 
 it('accepts a valid component schema', function () {
     $validator = new SchemaValidator;
