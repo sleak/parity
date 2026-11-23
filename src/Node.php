@@ -15,6 +15,8 @@ use Sleak\Parity\Schema\Version;
  * Fluent schema node builder.
  *
  * @method static static make(string $key, ?string $tag = 'div')
+ * @method \Sleak\Parity\Builders\InteractionBuilder interaction(string $contract, string $name)
+ * @method $this participates(string $role, string $interaction, ?string $value = null)
  */
 class Node
 {
@@ -273,6 +275,8 @@ class Node
      * Mark this element as a participant in an interaction.
      *
      * The value argument is the prop whose scalar value becomes data-parity-value.
+     *
+     * @return $this
      */
     public function participates(string $role, string $interaction, ?string $value = null): static
     {

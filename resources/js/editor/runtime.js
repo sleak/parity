@@ -5,6 +5,7 @@
 
 export { useDisclosure, useSelection } from '../render/useInteraction.js';
 export { selectionOptionProps, selectionTablistProps } from '../render/interactionResolver.js';
+export { SchemaRenderer } from '../render/schemaRenderer.js';
 
 function isProduction() {
     if (typeof window !== 'undefined' && window.parity?.config?.debug === true) {
