@@ -70,6 +70,8 @@ class SchemaValidator
             'outcomeTypes' => $defs['outcomeTypes']['enum'] ?? [],
             'classRuleModes' => $defs['classRuleModes']['enum'] ?? [],
             'slotKinds' => $defs['slotKinds']['enum'] ?? [],
+            'interactionContracts' => $defs['interactionContracts']['enum'] ?? [],
+            'interactionRoles' => $defs['interactionRoles']['enum'] ?? [],
         ];
     }
 }

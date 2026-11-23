@@ -62,4 +62,4 @@ Import components as `import { Card } from '@parity/components'`. The plugin ser
 
 Create classes under `app/View/Components` that extend `Sleak\Parity\View\Component` (or use `ComposesMarkup`) and implement `compose()`. Register host-specific transforms in your own service provider. On WordPress, depend on the `parity` script handle when enqueueing the block editor bundle.
 
-That is the full install. See [editor.md](editor.md) for canvas helpers (`@parity/canvas`), Alpine policy, and icon resolvers.
+That is the full install. See [editor.md](editor.md) for canvas helpers (`@parity/canvas`), [interactions.md](interactions.md) for `@parity/alpine`, and icon resolvers.

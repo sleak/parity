@@ -7,9 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Semantic interaction contracts for disclosure, disclosure groups, and selection. Schema version stays `1.0`.
+- `@parity/alpine` (`parityInteractions`) runs those contracts on the published page. The editor uses `useDisclosure` and `useSelection`.
+- `parity_participant()` for participants rendered outside the schema, such as a tab button in a loop.
+- `parity:doctor` checks interaction graphs. Alpine directive attributes warn and do not fail the command.
+
 ### Changed
 
 - The package name is `sleak/parity`. The PHP namespace is `Sleak\Parity`. `@parity` and `window.parity` are unchanged.
+
+### Deprecated
+
+- `xData`, `xInit`, `xShow`, `xCloak`, `xOn`, and `xBind`. Prefer an interaction contract. `parity.editor.alpine` stays `suppress`.
 
 ## [1.1.2] - 2026-11-17
 

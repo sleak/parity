@@ -13,6 +13,8 @@ function collectFixtureFeatureCoverage(): array
         'outcomeTypes' => [],
         'classRuleModes' => [],
         'slotKinds' => [],
+        'interactionContracts' => [],
+        'interactionRoles' => [],
     ];
 
     $files = glob(__DIR__.'/Fixtures/Schemas/*.php') ?: [];
@@ -98,6 +100,16 @@ function walkSchemaForFeatures(array $node, array &$covered): void
         }
 
         markConditionFeatures($style['condition'] ?? null, $covered);
+    }
+
+    foreach ($node['interactions'] ?? [] as $interaction) {
+        if (is_array($interaction) && isset($interaction['contract']) && is_string($interaction['contract'])) {
+            $covered['interactionContracts'][$interaction['contract']] = true;
+        }
+    }
+
+    if (isset($node['interaction']) && is_array($node['interaction']) && isset($node['interaction']['role']) && is_string($node['interaction']['role'])) {
+        $covered['interactionRoles'][$node['interaction']['role']] = true;
     }
 
     if (isset($node['slot']) && is_array($node['slot'])) {

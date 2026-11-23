@@ -94,27 +94,29 @@ The plugin writes an ambient `declare module '@parity/components'` file on build
 
 ### Dual-driver interactivity
 
-Parity means **structure, classes, and static ARIA/ids** — not Alpine as the Gutenberg state machine.
+The schema describes behavior. See [interactions.md](interactions.md). Alpine and React are adapters.
 
 | Surface | Owns interaction |
 |---------|------------------|
-| Frontend (Blade) | Alpine modules wired by `compose()` `x-*` bindings |
-| Editor canvas | React, block attributes, and block context |
+| Frontend (Blade) | `@parity/alpine` (`parityInteractions`) reads `data-parity-*` |
+| Editor canvas | React, block attributes, and block context. `createComponent` marks the root `data-parity-owner="react"` so the plugin skips that subtree |
 
-If a value is both Alpine runtime state and a block attribute or context value (active tab, open accordion item, etc.), the editor must drive it from React/context only. Do not sync Alpine from Gutenberg (`Alpine.$data`, mirroring clicks into `x-data`, etc.) — that does not scale.
+`useDisclosure` and `useSelection` from `@parity/runtime` read the interaction graph on `window.parity.config`. Wire them from `editor.jsx`. Do not sync Alpine from Gutenberg.
 
-Recipe for interactive organizers in a host theme:
+Recipe for interactive organizers:
 
-1. Persist editor-visible state in block attributes and/or parent context.
-2. Drive visibility and ARIA from those values in `editor.jsx` (`blockProps`, editor CSS, or React props).
-3. Wire controls with React `onClick` or event delegation — never Alpine.
-4. Leave full Alpine bindings in the PHP `compose()` schema for the published frontend.
+1. Declare the contract in `compose()` with `interaction()` and `participates()`.
+2. Persist editor-visible state in block attributes and parent context.
+3. Call `useDisclosure` or `useSelection` from `editor.jsx`. Keep RichText click exceptions there.
+4. Register `parityInteractions` on the published Alpine instance, and on the iframe boot when server-rendered HTML should use the same attributes.
 
 ### Alpine in the canvas
 
-By default (`parity.editor.alpine` = `suppress`), attributes matching `^x-` or Alpine bind shorthand `^:[a-zA-Z]` are omitted before `createElement`. Static `id`, `aria-*`, classes, and styles remain. This is the recommended setting for interactive organizers: React owns toggles; Alpine stays frontend-only.
+`parity.editor.alpine` stays `suppress`. Attributes matching `^x-` or Alpine bind shorthand `^:[a-zA-Z]` are omitted before `createElement`. That keeps unmigrated `x-*` schemas from fighting React `onClick`.
 
-Set `editor.alpine` to `emit` only when you need Alpine directives on the canvas for **non-conflicting** preview (no React-owned controls on the same nodes). `emit` is incompatible with React-owned toggles on the same triggers — both will fight for state.
+Alpine itself still boots in the iframe. ACF blocks and other server-rendered HTML that contain `x-data` or `data-parity-*` keep working. The plugin is safe to pass to that boot: it ignores any root inside `[data-parity-owner="react"]`.
+
+Set `editor.alpine` to `emit` only for a non-conflicting preview that has no React-owned controls on the same nodes.
 
 ```php
 // Theme: filter (opt-in preview only — not for React-driven organizers)

@@ -3,6 +3,9 @@
  * Resolved by the Vite plugin as '@parity/runtime'.
  */
 
+export { useDisclosure, useSelection } from '../render/useInteraction.js';
+export { selectionOptionProps, selectionTablistProps } from '../render/interactionResolver.js';
+
 function isProduction() {
     if (typeof window !== 'undefined' && window.parity?.config?.debug === true) {
         return false;

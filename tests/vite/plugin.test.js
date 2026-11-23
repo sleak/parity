@@ -19,6 +19,7 @@ const laravelRoot = path.join(__dirname, 'fixtures/laravel');
 const packageRoot = path.resolve(__dirname, '../..');
 const runtimePath = path.join(packageRoot, 'resources/js/editor/runtime.js');
 const canvasPath = path.join(packageRoot, 'resources/js/editor/canvas.js');
+const alpinePath = path.join(packageRoot, 'resources/js/alpine/plugin.js');
 
 function createPlugin(root, options = {}) {
     const plugin = parity({ types: false, ...options });
@@ -91,6 +92,7 @@ describe('parity vite plugin resolveId', () => {
 
         expect(plugin.resolveId('@parity/runtime')).toBe(runtimePath);
         expect(plugin.resolveId('@parity/canvas')).toBe(canvasPath);
+        expect(plugin.resolveId('@parity/alpine')).toBe(alpinePath);
         expect(plugin.resolveId('@parity/components')).toBe(RESOLVED_VIRTUAL_ID);
         expect(plugin.resolveId('virtual:parity/components')).toBe(RESOLVED_VIRTUAL_ID);
         expect(plugin.resolveId('something-else')).toBeNull();

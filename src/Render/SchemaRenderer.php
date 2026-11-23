@@ -6,6 +6,7 @@ use Sleak\Parity\Concerns\EvaluatesConditions;
 use Sleak\Parity\Contracts\ClassStrategy;
 use Sleak\Parity\Contracts\Host;
 use Sleak\Parity\Exceptions\SchemaException;
+use Sleak\Parity\Interaction\Resolver as InteractionResolver;
 use Sleak\Parity\Registries\TransformRegistry;
 use Sleak\Parity\Support\AttributeFactory;
 use Sleak\Parity\Support\ClassFactory;
@@ -125,6 +126,7 @@ class SchemaRenderer
 
         $this->applyStyles($schema['styles'] ?? [], $props, $styles);
         $this->applyAttributes($schema['attributes'] ?? [], $props, $attr);
+        $this->interactions()->applyRoot($schema, $props, $attr);
 
         $attr->add('class', $classes->get());
 
@@ -174,6 +176,7 @@ class SchemaRenderer
         $this->applyMatches($schema['matches'] ?? [], $props, $classes, $attr, $styles);
         $this->applyAttributes($schema['attributes'] ?? [], $props, $attr);
         $this->applyStyles($schema['styles'] ?? [], $props, $styles);
+        $this->interactions()->applyNode($schema, $this->componentSchema, $props, $attr);
 
         $attributes = $attr->toArray();
         $styleString = $styles->get();
@@ -680,6 +683,11 @@ class SchemaRenderer
     protected function ids(): InstanceIds
     {
         return $this->instanceIds ??= new InstanceIds('component', $this->contextProps);
+    }
+
+    protected function interactions(): InteractionResolver
+    {
+        return new InteractionResolver($this->ids());
     }
 
     /** @param array<string, mixed> $schema */

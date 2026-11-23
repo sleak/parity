@@ -213,6 +213,8 @@ export function createComponent(componentName, registry = {}) {
                 svgParent: isSvgTag(RootTag),
             });
 
+            mergedAttributes['data-parity-owner'] = 'react';
+
             if (extraClassName) {
                 mergedAttributes.className = [mergedAttributes.className, extraClassName].filter(Boolean).join(' ');
             }

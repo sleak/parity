@@ -302,7 +302,9 @@ Match groups may include a `condition` object via `MatchBuilder::when()` / `unle
 
 ## Alpine bindings
 
-Alpine directives are ordinary schema attributes. Prefer the helpers on `Node` / `Component`:
+Deprecated in 1.2. New interactive components use an interaction contract. See [interactions.md](interactions.md).
+
+The helpers below still serialize Alpine directives for existing schemas:
 
 ```php
 Component::make('accordion', tag: 'div')

@@ -1,3 +1,4 @@
+import { participantAttributes, rootAttributes } from './interactionResolver.js';
 import { ClassFactory, InlineStyleFactory } from '../support/factories.js';
 import { InstanceIds, interpolateIds, shouldInterpolateIds } from '../support/instanceIds.js';
 import { assertSchemaVersion } from '../schema/version.js';
@@ -39,6 +40,7 @@ export class SchemaRenderer {
 
         this.applyStyles(this.config.styles ?? [], styles);
         this.applyAttributes(this.config.attributes ?? [], attributes);
+        this.applyInteractions(this.config, attributes, this.config.tag ?? 'div');
 
         attributes.className = classes.get();
 
@@ -77,6 +79,7 @@ export class SchemaRenderer {
         this.applyMatches(schema.matches ?? [], classes, attributes, styles);
         this.applyAttributes(schema.attributes ?? [], attributes);
         this.applyStyles(schema.styles ?? [], styles);
+        this.applyInteractions(schema, attributes, schema.tag ?? 'div');
 
         if (classes.get()) {
             attributes.className = classes.get();
@@ -397,6 +400,28 @@ export class SchemaRenderer {
             debug,
             component: this.componentName,
         });
+    }
+
+    applyInteractions(schema, attributes, tag) {
+        const props = this.props ?? {};
+        const componentSchema = this.config ?? schema;
+
+        if (Array.isArray(schema.interactions) && schema.interactions.length > 0) {
+            Object.assign(attributes, rootAttributes(schema, props));
+        }
+
+        if (schema.interaction && typeof schema.interaction === 'object') {
+            const generated = participantAttributes({
+                ...schema,
+                tag: schema.tag ?? tag,
+            }, componentSchema, props, this.instanceIds);
+
+            if (generated.type && attributes.type) {
+                delete generated.type;
+            }
+
+            Object.assign(attributes, generated);
+        }
     }
 
     applyAttributes(definitions, target) {

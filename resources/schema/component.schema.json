@@ -53,9 +53,44 @@
         "children": {
             "type": "object",
             "additionalProperties": { "$ref": "#/$defs/node" }
-        }
+        },
+        "interactions": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/interaction" }
+        },
+        "interaction": { "$ref": "#/$defs/participation" }
     },
     "$defs": {
+        "interactionContracts": {
+            "type": "string",
+            "enum": ["disclosure", "disclosure-group", "selection"]
+        },
+        "interactionRoles": {
+            "type": "string",
+            "enum": ["trigger", "panel", "option", "tablist"]
+        },
+        "interaction": {
+            "type": "object",
+            "required": ["contract", "name"],
+            "properties": {
+                "contract": { "$ref": "#/$defs/interactionContracts" },
+                "name": { "type": "string", "minLength": 1 },
+                "state": { "type": ["string", "null"] },
+                "group": { "type": ["string", "null"] },
+                "mode": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
+        },
+        "participation": {
+            "type": "object",
+            "required": ["role", "for"],
+            "properties": {
+                "role": { "$ref": "#/$defs/interactionRoles" },
+                "for": { "type": "string", "minLength": 1 },
+                "value": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
+        },
         "conditionOperators": {
             "type": "string",
             "enum": [
@@ -231,6 +266,11 @@
                     "type": "array",
                     "items": { "$ref": "#/$defs/attribute" }
                 },
+                "interactions": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/interaction" }
+                },
+                "interaction": { "$ref": "#/$defs/participation" },
                 "styles": {
                     "type": "array",
                     "items": { "$ref": "#/$defs/style" }

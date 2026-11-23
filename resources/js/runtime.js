@@ -1,4 +1,5 @@
 import { createComponent, registerComponent } from './render/createComponent.jsx';
+import { useDisclosure, useSelection } from './render/useInteraction.js';
 import { SchemaRenderer } from './render/schemaRenderer.js';
 import { SCHEMA_VERSION } from './schema/version.js';
 import { missingComponentFallback } from './support/getComponentHelpers.js';
@@ -54,6 +55,8 @@ root.parity = {
     config,
     components: registry,
     createComponent,
+    useDisclosure,
+    useSelection,
     registerComponent: (name, component = null) => registerComponent(name, component, registry),
     registerIconResolver,
     getComponent,

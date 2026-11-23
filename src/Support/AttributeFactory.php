@@ -24,6 +24,11 @@ final class AttributeFactory
         unset($this->attributes[$attr]);
     }
 
+    public function has(string $attr): bool
+    {
+        return array_key_exists($attr, $this->attributes);
+    }
+
     public function toArray(): array
     {
         return $this->attributes;

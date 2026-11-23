@@ -5,6 +5,7 @@ namespace Sleak\Parity;
 use Sleak\Parity\Builders\AttrBuilder;
 use Sleak\Parity\Builders\ConditionBuilder;
 use Sleak\Parity\Builders\EmbedBuilder;
+use Sleak\Parity\Builders\InteractionBuilder;
 use Sleak\Parity\Builders\MatchBuilder;
 use Sleak\Parity\Builders\StyleBuilder;
 use Sleak\Parity\Exceptions\SchemaException;
@@ -49,6 +50,12 @@ class Node
 
     /** @var array<string, mixed>|null */
     protected ?array $componentConfig = null;
+
+    /** @var list<array<string, mixed>> */
+    protected array $interactions = [];
+
+    /** @var array<string, mixed>|null */
+    protected ?array $participation = null;
 
     /** @var list<Node> */
     protected array $childrenNodes = [];
@@ -254,31 +261,81 @@ class Node
         return $this;
     }
 
+    /**
+     * Declare a semantic interaction owned by this element.
+     */
+    public function interaction(string $contract, string $name): InteractionBuilder
+    {
+        return new InteractionBuilder($this, $contract, $name);
+    }
+
+    /**
+     * Mark this element as a participant in an interaction.
+     *
+     * The value argument is the prop whose scalar value becomes data-parity-value.
+     */
+    public function participates(string $role, string $interaction, ?string $value = null): static
+    {
+        $this->participation = [
+            'role' => $role,
+            'for' => $interaction,
+            'value' => $value,
+        ];
+
+        return $this;
+    }
+
+    /**
+     * @param  array<string, mixed>  $interaction
+     */
+    public function pushInteraction(array $interaction): void
+    {
+        $this->interactions[] = $interaction;
+    }
+
+    /**
+     * @deprecated 1.2 Use interaction() contracts. Removed in a later release.
+     */
     public function xData(string $expression): static
     {
         return $this->alpineAttr('x-data', $expression);
     }
 
+    /**
+     * @deprecated 1.2 Use interaction() contracts. Removed in a later release.
+     */
     public function xInit(string $expression): static
     {
         return $this->alpineAttr('x-init', $expression);
     }
 
+    /**
+     * @deprecated 1.2 Use interaction() contracts. Removed in a later release.
+     */
     public function xShow(string $expression): static
     {
         return $this->alpineAttr('x-show', $expression);
     }
 
+    /**
+     * @deprecated 1.2 Use interaction() contracts. Removed in a later release.
+     */
     public function xCloak(): static
     {
         return $this->alpineAttr('x-cloak', true);
     }
 
+    /**
+     * @deprecated 1.2 Use interaction() contracts. Removed in a later release.
+     */
     public function xOn(string $event, string $expression): static
     {
         return $this->alpineAttr('x-on:'.$event, $expression);
     }
 
+    /**
+     * @deprecated 1.2 Use interaction() contracts. Removed in a later release.
+     */
     public function xBind(string $attribute, string $expression): static
     {
         return $this->alpineAttr('x-bind:'.$attribute, $expression);
@@ -421,6 +478,14 @@ class Node
             'styles' => $this->styles,
         ];
 
+        if ($this->interactions !== []) {
+            $schema['interactions'] = $this->interactions;
+        }
+
+        if ($this->participation !== null) {
+            $schema['interaction'] = $this->participation;
+        }
+
         if ($this->slotName !== null || $this->isDefaultSlot) {
             $schema['slot'] = [
                 'name' => $this->slotName,
@@ -463,6 +528,14 @@ class Node
             if ($component !== []) {
                 $schema['component'] = $component;
             }
+        }
+
+        if ($this->interactions !== []) {
+            $schema['interactions'] = $this->interactions;
+        }
+
+        if ($this->participation !== null) {
+            $schema['interaction'] = $this->participation;
         }
 
         if ($this->childrenNodes !== []) {

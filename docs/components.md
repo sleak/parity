@@ -82,7 +82,8 @@ On the first `data()` / `render()` call:
 | `slot()` / `slot('name')` | Default / named slot holders |
 | `children([Node::make(...)])` | Nested structure |
 | `linkable($prop, $tag = 'a')` | Swap the root tag when the prop is truthy |
-| `xData`, `xShow`, `xOn`, … | Alpine bindings on the published front end |
+| `interaction($contract, $name)` / `participates($role, $for)` | Semantic interaction graph. See [interactions.md](interactions.md) |
+| `xData`, `xShow`, `xOn`, … | Deprecated Alpine bindings. Prefer an interaction contract |
 | `toSchema()` | Serialize; injects `schemaVersion`; throws if builders are unclosed |
 
 Full reference: [schema-v1.md](schema-v1.md). Class strategies and presets: [classes.md](classes.md). Value transforms: [transforms.md](transforms.md).

@@ -21,6 +21,8 @@ class ParityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        require_once __DIR__.'/../helpers.php';
+
         $this->mergeConfigFrom(__DIR__.'/../../config/parity.php', 'parity');
 
         $this->app->singleton(Host::class, fn () => HostResolver::resolve());

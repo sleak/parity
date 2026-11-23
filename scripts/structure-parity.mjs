@@ -26,6 +26,34 @@ function normalizeNode(node) {
     };
 }
 
+function affordanceAttributes(attributes = {}) {
+    const keep = {};
+    const names = ['role', 'hidden', 'tabindex', 'id', 'type'];
+
+    Object.entries(attributes).forEach(([key, value]) => {
+        if (key === 'class' || key === 'className') {
+            return;
+        }
+
+        if (key.startsWith('data-parity-') || key.startsWith('aria-') || names.includes(key)) {
+            keep[key] = value;
+        }
+    });
+
+    return Object.fromEntries(Object.entries(keep).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+function affordanceTree(structure = {}) {
+    return Object.fromEntries(
+        Object.entries(structure)
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([key, node]) => [key, {
+                attributes: affordanceAttributes(node.attributes ?? {}),
+                children: affordanceTree(node.children ?? {}),
+            }])
+    );
+}
+
 function normalizeStructure(structure = {}) {
     return Object.fromEntries(
         Object.entries(structure)
@@ -52,6 +80,10 @@ for (const [name, caseItem] of Object.entries(cases)) {
     results[name] = {
         structure: normalizeStructure(structure),
         slotTargets: collectDefaultSlotTargets(structure, defaultSlot),
+        affordances: {
+            root: affordanceAttributes(renderer.renderComponentAttributes()),
+            structure: affordanceTree(structure),
+        },
     };
 }
 

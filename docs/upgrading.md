@@ -19,6 +19,8 @@ Every serialized component includes `schemaVersion: "1.0"`.
 
 BEM support (package 1.1) is additive and does not bump the schema major.
 
+Interaction contracts (package 1.2) add `interactions` and `interaction` to the schema. The schema version stays `1.0`. `xData`, `xInit`, `xShow`, `xCloak`, `xOn`, and `xBind` still work and are deprecated. Register `@parity/alpine` on the frontend Alpine instance. `parity.editor.alpine` stays `suppress`. See [interactions.md](interactions.md).
+
 ### Mismatch behaviour
 
 | Surface | Major mismatch | Minor difference |

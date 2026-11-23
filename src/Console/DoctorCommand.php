@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\File;
 use Sleak\Parity\Config\ConfigCollector;
 use Sleak\Parity\Contracts\Host;
 use Sleak\Parity\Editor\EditorConfigBuilder;
+use Sleak\Parity\Interaction\GraphInspector;
 use Sleak\Parity\Schema\SchemaValidator;
 use Sleak\Parity\Schema\Version;
 
@@ -50,12 +51,21 @@ class DoctorCommand extends Command
                 $this->components->warn("[{$name}] {$error['path']}: {$error['message']}");
                 $issues++;
             }
+
+            foreach (GraphInspector::inspect($schema) as $issue) {
+                $this->components->warn("[{$name}] {$issue['message']}");
+
+                if ($issue['level'] === 'error') {
+                    $issues++;
+                }
+            }
         }
 
         $issues += $this->checkManifestDrift($collector, $host);
         $issues += $this->checkEditorScript($host);
         $issues += $this->checkCacheStaleness($collector);
         $issues += $this->checkUndefinedPresets($collector);
+        $issues += $this->checkInteractionGraphs($collector);
 
         if ($issues === 0) {
             $this->components->info('All Parity schemas look good.');
@@ -64,6 +74,32 @@ class DoctorCommand extends Command
         }
 
         return $issues === 0 ? self::SUCCESS : self::FAILURE;
+    }
+
+    protected function checkInteractionGraphs(ConfigCollector $collector): int
+    {
+        $issues = 0;
+
+        foreach ($collector->all() as $name => $schema) {
+            if (! is_array($schema)) {
+                continue;
+            }
+
+            foreach (GraphInspector::inspect($schema) as $issue) {
+                $message = "[{$name}] {$issue['message']}";
+
+                if ($issue['level'] === 'warning') {
+                    $this->components->warn($message);
+
+                    continue;
+                }
+
+                $this->components->warn($message);
+                $issues++;
+            }
+        }
+
+        return $issues;
     }
 
     protected function checkUndefinedPresets(ConfigCollector $collector): int

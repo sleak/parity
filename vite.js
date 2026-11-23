@@ -20,6 +20,7 @@ const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`;
 const packageRoot = path.dirname(fileURLToPath(import.meta.url));
 const runtimePath = path.join(packageRoot, 'resources/js/editor/runtime.js');
 const canvasPath = path.join(packageRoot, 'resources/js/editor/canvas.js');
+const alpinePath = path.join(packageRoot, 'resources/js/alpine/plugin.js');
 
 /**
  * @param {{
@@ -85,6 +86,10 @@ export default function parity(options = {}) {
 
             if (id === '@parity/canvas') {
                 return canvasPath;
+            }
+
+            if (id === '@parity/alpine') {
+                return alpinePath;
             }
 
             if (id === '@parity/components' || id === VIRTUAL_ID) {
