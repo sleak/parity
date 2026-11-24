@@ -22,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `xData`, `xInit`, `xShow`, `xCloak`, `xOn`, and `xBind`. Prefer an interaction contract. `parity.editor.alpine` stays `suppress`.
 
+### Fixed
+
+- Class strings are no longer HTML-escaped inside the attribute array. The Blade view escapes them, so a child class such as `[&>svg]:size-full` was encoded twice and never matched.
+- `@click` and its modifiers are valid attribute names. The editor still suppresses them with the other Alpine directives.
+
 ## [1.1.2] - 2026-11-17
 
 ### Fixed

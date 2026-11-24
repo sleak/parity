@@ -13,6 +13,8 @@ describe('alpine attributes', () => {
         expect(isAlpineAttribute('x-on:click')).toBe(true);
         expect(isAlpineAttribute('x-bind:aria-expanded')).toBe(true);
         expect(isAlpineAttribute(':class')).toBe(true);
+        expect(isAlpineAttribute('@click')).toBe(true);
+        expect(isAlpineAttribute('@click.outside')).toBe(true);
         expect(isAlpineAttribute('aria-controls')).toBe(false);
         expect(isAlpineAttribute('id')).toBe(false);
     });
@@ -22,6 +24,7 @@ describe('alpine attributes', () => {
             id: 'parity-demo-panel',
             'aria-controls': 'parity-demo-panel',
             'x-on:click': "toggle('parity-demo-panel')",
+            '@click': 'open = false',
             'x-show': 'open',
             class: 'panel',
         });
@@ -30,6 +33,7 @@ describe('alpine attributes', () => {
         expect(attrs['aria-controls']).toBe('parity-demo-panel');
         expect(attrs.className).toBe('panel');
         expect(attrs['x-on:click']).toBeUndefined();
+        expect(attrs['@click']).toBeUndefined();
         expect(attrs['x-show']).toBeUndefined();
         expect(shouldSuppressAlpine()).toBe(true);
     });

@@ -36,6 +36,6 @@ final class AttributeFactory
 
     public static function isValidName(string $attr): bool
     {
-        return (bool) preg_match('/^[a-zA-Z_:][\w:.-]*$/', $attr);
+        return (bool) preg_match('/^(?:[a-zA-Z_:]|@(?=[A-Za-z]))[\w:.-]*$/', $attr);
     }
 }

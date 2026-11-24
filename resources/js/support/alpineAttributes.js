@@ -5,7 +5,7 @@
 export function isAlpineAttribute(name) {
     const raw = String(name);
 
-    if (raw.startsWith('x-')) {
+    if (raw.startsWith('x-') || /^@[a-zA-Z]/.test(raw)) {
         return true;
     }
 

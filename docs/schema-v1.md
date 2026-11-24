@@ -327,7 +327,7 @@ Component::make('accordion', tag: 'div')
 
 `{name}` placeholders in attribute values resolve against the same `InstanceIds` bag as `uniqueId` / `idRef`. Interpolation is always on when a value contains `{…}`. Escape a literal brace form with `{{name}}` (renders as `{name}`). Unknown placeholders throw in debug mode and stay literal otherwise.
 
-Full-form only: `@click` is rejected by `AttributeFactory` (invalid attribute name). Prefer `x-on:*` and `x-bind:*` over Alpine bind shorthand (`:class`); the editor may still emit `:…` when `editor.alpine` is `emit`.
+`@click` and its modifiers (`@click.prevent`, `@click.outside`) are valid attribute names. Alpine treats them as `x-on:click`. `parity:doctor` warns on `x-on:*`, `x-bind:*`, and `:bind` shorthand, and it does not warn on `@click`, so a one-off handler uses the shorthand. The editor still treats `@click` as Alpine and omits it from the canvas unless `editor.alpine` is `emit`.
 
 In the Gutenberg canvas, Alpine attributes are **suppressed by default** (`config('parity.editor.alpine')` / `window.parity.config.editor.alpine` = `suppress`). Themes that boot Alpine in the editor iframe should set `emit` so directives reach the DOM. Blade output is never stripped. See [`docs/editor.md`](editor.md).
 

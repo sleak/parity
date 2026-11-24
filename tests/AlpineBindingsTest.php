@@ -46,3 +46,19 @@ it('resolves placeholders from the alpine accordion fixture', function () {
     expect($structure['trigger']['attributes']['x-on:click'])->toBe("toggle('parity-fix-panel')")
         ->and($structure['panel']['attributes']['id'])->toBe('parity-fix-panel');
 });
+
+it('keeps @click and leaves selector classes for the view to escape once', function () {
+    $schema = Component::make('icon', tag: 'button')
+        ->attr('@click', "openDialog('panel')")->end()
+        ->children([
+            Node::make('glyph', tag: 'span')->classes('[&>svg]:size-full'),
+        ])
+        ->toSchema();
+
+    $renderer = new SchemaRenderer(new TransformRegistry);
+    $root = $renderer->renderComponentAttributes($schema, [], 'icon');
+    $structure = $renderer->renderStructure($schema, [], 'icon');
+
+    expect($root['@click'])->toBe("openDialog('panel')")
+        ->and($structure['glyph']['attributes']['class'])->toBe('[&>svg]:size-full');
+});

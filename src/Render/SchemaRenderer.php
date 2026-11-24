@@ -4,7 +4,6 @@ namespace Sleak\Parity\Render;
 
 use Sleak\Parity\Concerns\EvaluatesConditions;
 use Sleak\Parity\Contracts\ClassStrategy;
-use Sleak\Parity\Contracts\Host;
 use Sleak\Parity\Exceptions\SchemaException;
 use Sleak\Parity\Interaction\Resolver as InteractionResolver;
 use Sleak\Parity\Registries\TransformRegistry;
@@ -28,10 +27,6 @@ class SchemaRenderer
     protected array $lookupCache = [];
 
     protected ?ClassStrategy $classStrategy = null;
-
-    protected ?Host $host = null;
-
-    protected bool $hostResolved = false;
 
     /** @var array<string, mixed>|null */
     protected ?array $presets = null;
@@ -213,31 +208,12 @@ class SchemaRenderer
 
     protected function newClassFactory(): ClassFactory
     {
-        return new ClassFactory($this->classStrategy(), $this->host());
+        return new ClassFactory($this->classStrategy());
     }
 
     protected function classStrategy(): ClassStrategy
     {
         return $this->classStrategy ??= ClassFactory::resolveStrategy();
-    }
-
-    protected function host(): ?Host
-    {
-        if ($this->hostResolved) {
-            return $this->host;
-        }
-
-        $this->hostResolved = true;
-
-        try {
-            if (function_exists('app') && app()->bound(Host::class)) {
-                $this->host = app(Host::class);
-            }
-        } catch (\Throwable) {
-            $this->host = null;
-        }
-
-        return $this->host;
     }
 
     /** @return array<string, mixed> */
@@ -658,6 +634,10 @@ class SchemaRenderer
             }
 
             $casted = $this->transforms->cast($definition['cast'] ?? 'string', $value);
+
+            if ($casted === null || $casted === false || $casted === '') {
+                continue;
+            }
 
             $attr->add(
                 $definition['name'],

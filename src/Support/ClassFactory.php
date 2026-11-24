@@ -3,7 +3,6 @@
 namespace Sleak\Parity\Support;
 
 use Sleak\Parity\Contracts\ClassStrategy;
-use Sleak\Parity\Contracts\Host;
 use Sleak\Parity\Support\ClassStrategies\PassthroughClassStrategy;
 use Sleak\Parity\Support\ClassStrategies\TailwindClassStrategy;
 
@@ -17,12 +16,9 @@ final class ClassFactory
 
     private ClassStrategy $strategy;
 
-    private ?Host $host;
-
-    public function __construct(?ClassStrategy $strategy = null, ?Host $host = null)
+    public function __construct(?ClassStrategy $strategy = null)
     {
         $this->strategy = $strategy ?? self::resolveStrategy();
-        $this->host = $host;
     }
 
     public static function resolveStrategy(?string $name = null): ClassStrategy
@@ -51,21 +47,7 @@ final class ClassFactory
             $this->join();
         }
 
-        $value = $this->classString;
-
-        if ($this->host) {
-            return $this->host->escAttr($value);
-        }
-
-        try {
-            if (function_exists('app') && app()->bound(Host::class)) {
-                return app(Host::class)->escAttr($value);
-            }
-        } catch (\Throwable) {
-            //
-        }
-
-        return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        return $this->classString;
     }
 
     public function add(string|array $class = ''): void
