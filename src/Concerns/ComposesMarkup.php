@@ -8,6 +8,7 @@ use Sleak\Parity\Config\ConfigCollector;
 use Sleak\Parity\Contracts\Composable;
 use Sleak\Parity\Render\SchemaRenderer;
 use Sleak\Parity\Schema\SlotCollector;
+use Sleak\Parity\Support\Html;
 
 /**
  * Schema-driven markup composition for Blade components.
@@ -220,15 +221,17 @@ trait ComposesMarkup
 
     public function resolveRootTag(): string
     {
+        $fallback = $this->resolveSchemaTag();
+
         if (property_exists($this, 'element')) {
             $element = $this->element;
 
             if ($element !== null && $element !== false && $element !== '') {
-                return (string) $element;
+                return Html::safeTag((string) $element, $fallback);
             }
         }
 
-        return $this->resolveSchemaTag();
+        return Html::safeTag($fallback);
     }
 
     /** @param array<string, mixed> $data */

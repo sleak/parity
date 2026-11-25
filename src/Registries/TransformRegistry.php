@@ -3,6 +3,7 @@
 namespace Sleak\Parity\Registries;
 
 use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Support\Html;
 
 class TransformRegistry
 {
@@ -15,23 +16,7 @@ class TransformRegistry
             'string' => fn ($value) => (string) $value,
             'boolean' => fn ($value) => (bool) $value,
             'integer' => fn ($value) => (int) $value,
-            'url' => function ($value) use ($host) {
-                $string = (string) $value;
-
-                try {
-                    if (function_exists('app') && app()->bound(Host::class)) {
-                        return app(Host::class)->escUrl($string);
-                    }
-                } catch (\Throwable) {
-                    //
-                }
-
-                if ($host) {
-                    return $host->escUrl($string);
-                }
-
-                return $string;
-            },
+            'url' => fn ($value) => Html::safeUrl((string) $value),
             'cssUrl' => function ($value) {
                 $clean = preg_replace('/^url\(|\)$/i', '', (string) $value);
 
