@@ -4,10 +4,10 @@ namespace Sleak\Parity\Config;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
+use ReflectionClass;
 use Sleak\Parity\Contracts\Composable;
 use Sleak\Parity\Contracts\Host;
 use Sleak\Parity\Schema\Version;
-use ReflectionClass;
 
 class ConfigCollector
 {
