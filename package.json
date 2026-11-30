@@ -11,7 +11,7 @@
     "devDependencies": {
         "@vitejs/plugin-react": "^4.3.0",
         "@wordpress/block-editor": "^14.0.0",
-        "@wordpress/components": "^29.0.0",
+        "@wordpress/components": "^45.0.0",
         "@wordpress/element": "^6.0.0",
         "@wordpress/i18n": "^5.0.0",
         "tailwind-merge": "^3.6.0",
