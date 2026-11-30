@@ -9,7 +9,7 @@
         "test:watch": "vitest"
     },
     "devDependencies": {
-        "@vitejs/plugin-react": "^4.3.0",
+        "@vitejs/plugin-react": "^6.3.0",
         "@wordpress/block-editor": "^14.0.0",
         "@wordpress/components": "^29.0.0",
         "@wordpress/element": "^6.0.0",
