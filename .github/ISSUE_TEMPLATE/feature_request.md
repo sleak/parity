@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an enhancement to the schema or runtime
+about: Suggest an enhancement
 labels: enhancement
 ---
 

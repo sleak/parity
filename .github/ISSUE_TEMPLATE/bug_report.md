@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report incorrect Blade/editor parity or schema behavior
+about: Report something that does not behave as expected
 labels: bug
 ---
 
@@ -20,7 +20,7 @@ labels: bug
 
 ## Environment
 
-- Parity version:
+- Package version:
 - PHP:
 - Laravel / Acorn:
 - WordPress (if applicable):
