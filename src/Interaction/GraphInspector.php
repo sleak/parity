@@ -75,7 +75,7 @@ final class GraphInspector
 
     /**
      * @param  array<string, mixed>  $node
-     * @param  list<array<string, mixed>>  $found
+     * @param  list<array<mixed>>  $found
      */
     private static function collectInteractions(array $node, array &$found): void
     {

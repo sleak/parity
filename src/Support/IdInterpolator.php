@@ -19,7 +19,7 @@ final class IdInterpolator
         return (string) preg_replace_callback(
             '/\{\{([a-zA-Z_][\w-]*)\}\}|\{([a-zA-Z_][\w-]*)\}/',
             function (array $matches) use ($ids, $debug, $component, $value) {
-                if (($matches[1] ?? '') !== '') {
+                if ($matches[1] !== '') {
                     return '{'.$matches[1].'}';
                 }
 

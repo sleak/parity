@@ -2,7 +2,6 @@
 
 namespace Sleak\Parity\Registries;
 
-use Sleak\Parity\Contracts\Host;
 use Sleak\Parity\Support\Html;
 
 class TransformRegistry
@@ -10,7 +9,7 @@ class TransformRegistry
     /** @var array<string, callable> */
     protected array $casts = [];
 
-    public function __construct(?Host $host = null)
+    public function __construct()
     {
         $this->casts = [
             'string' => fn ($value) => (string) $value,

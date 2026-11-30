@@ -27,9 +27,7 @@ class ParityServiceProvider extends ServiceProvider
 
         $this->app->singleton(Host::class, fn () => HostResolver::resolve());
 
-        $this->app->singleton(TransformRegistry::class, function ($app) {
-            return new TransformRegistry($app->make(Host::class));
-        });
+        $this->app->singleton(TransformRegistry::class, fn () => new TransformRegistry);
         $this->app->singleton(ConfigCollector::class);
         $this->app->singleton(SchemaRenderer::class, function ($app) {
             return new SchemaRenderer(

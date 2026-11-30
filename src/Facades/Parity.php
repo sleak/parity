@@ -5,14 +5,14 @@ namespace Sleak\Parity\Facades;
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @method static \Parity\Config\ConfigCollector collector()
- * @method static \Parity\Registries\TransformRegistry transforms()
- * @method static \Parity\Render\SchemaRenderer renderer()
+ * @method static \Sleak\Parity\Config\ConfigCollector collector()
+ * @method static \Sleak\Parity\Registries\TransformRegistry transforms()
+ * @method static \Sleak\Parity\Render\SchemaRenderer renderer()
  * @method static void discoverComponents()
  * @method static void rediscoverComponents()
  * @method static void addComponentLocation(string $path, string $namespace)
  *
- * @see \Parity\Parity
+ * @see \Sleak\Parity\Parity
  */
 class Parity extends Facade
 {
