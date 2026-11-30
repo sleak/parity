@@ -14,7 +14,7 @@
         "@wordpress/components": "^29.0.0",
         "@wordpress/element": "^6.0.0",
         "@wordpress/i18n": "^5.0.0",
-        "tailwind-merge": "^3.6.0",
+        "tailwind-merge": "^3.7.1",
         "vite": "^6.0.0",
         "vitest": "^3.2.7"
     }
