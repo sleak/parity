@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-11-30
+
+### Fixed
+
+- Pint accepts `ConfigCollector`, and the facade documents `Sleak\Parity` classes.
+- `TransformRegistry` no longer takes an unused host.
+
+### Changed
+
+- Bug and feature-request templates match the other packages.
+
+### Added
+
+- A release skill for Cursor and Claude.
+
 ## [1.2.0] - 2026-11-30
 
 ### Added
