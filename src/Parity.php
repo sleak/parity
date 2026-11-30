@@ -35,9 +35,15 @@ class Parity
 
     public function rediscoverComponents(): void
     {
-        $this->collector()->rediscover(
-            config('parity.components.path'),
-            config('parity.components.namespace'),
-        );
+        $this->collector()->rediscover();
+    }
+
+    /**
+     * Scan another directory for Composable components, e.g. from a package
+     * service provider's register() method.
+     */
+    public function addComponentLocation(string $path, string $namespace): void
+    {
+        $this->collector()->addLocation($path, $namespace);
     }
 }

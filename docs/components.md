@@ -7,7 +7,7 @@ Author schema-driven components with a static `compose()` method. One PHP defini
 Extend `Sleak\Parity\View\Component` (or use the `ComposesMarkup` trait and implement `Composable`). Composition boots lazily — do **not** call `parent::__construct(...func_get_args())`.
 
 ```php
-namespace App\View\Components\Ui;
+namespace App\View\Components\Ui\Button;
 
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
@@ -55,9 +55,39 @@ Front end:
 Scaffold with:
 
 ```bash
-wp acorn parity:make Button --ui
-# or: php artisan parity:make Button --ui
+wp acorn parity:make Ui/Button          # app/View/Components/Ui/Button/Button.php
+wp acorn parity:make Ui/Button --view   # also button.blade.php next to the class
+wp acorn parity:make Button --ui        # same as Ui/Button
+wp acorn parity:make Ui/Button --flat   # app/View/Components/Ui/Button.php
+# or: php artisan parity:make ...
 ```
+
+The command writes under `parity.components.path` and `parity.components.namespace`.
+
+## Component folders
+
+A component may own a folder. Blade resolves `<x-ui.button>` to `Ui\Button`, then to `Ui\Button\Button`, so the tag is the same either way.
+
+```text
+app/View/Components/Ui/Button/
+├── Button.php           # the class
+├── button.blade.php     # optional view override
+└── button.js            # optional, ignored by Parity
+```
+
+- Discovery only treats `StudlyName.php` files as classes. Views, scripts, styles, and lowercase PHP files next to a class are never loaded as PHP.
+- A view named after the schema (`{name}.blade.php`) next to the class replaces the default shell. Without one, Parity looks for `components.{category}.{name}` in the view paths, then uses the shell.
+- A component that overrides `render()` to pass extra data can render the same file with `view()->file(...)`.
+
+## More component locations
+
+`parity.components.locations` scans more directories, as `path => namespace` pairs. A package can register its own from a service provider:
+
+```php
+Parity::addComponentLocation(__DIR__.'/../Components', 'Acme\\Ui\\Components');
+```
+
+`parity:manifest`, `parity:cache`, and `parity:doctor` read every location.
 
 ## Boot lifecycle
 

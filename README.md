@@ -36,7 +36,7 @@ Full four-step guide (config publish, Vite plugin, manifest): [docs/installation
 ## Commands
 
 ```bash
-wp acorn parity:make Button --ui
+wp acorn parity:make Ui/Button --view
 wp acorn parity:manifest
 wp acorn parity:safelist
 wp acorn parity:cache

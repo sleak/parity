@@ -26,7 +26,7 @@ export function newestPhpFile(dir) {
                 continue;
             }
 
-            if (! entry.isFile() || ! entry.name.endsWith('.php')) {
+            if (! entry.isFile() || ! entry.name.endsWith('.php') || entry.name.endsWith('.blade.php')) {
                 continue;
             }
 

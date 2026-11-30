@@ -51,6 +51,9 @@ trait ComposesMarkup
     /** @var array<class-string, bool> */
     protected static array $themeViewExists = [];
 
+    /** @var array<class-string, string|false> */
+    protected static array $siblingViews = [];
+
     protected function bootComposition(): void
     {
         if ($this->composed) {
@@ -183,7 +186,7 @@ trait ComposesMarkup
                 if ($this->hasThemeView()) {
                     $data['content'] = $content;
 
-                    return $this->view($this->resolveViewPath(), $data);
+                    return $this->makeThemeView($data);
                 }
 
                 return $this->renderDefaultShell($data, $content);
@@ -191,7 +194,7 @@ trait ComposesMarkup
         }
 
         if ($this->hasThemeView()) {
-            return $this->view($this->resolveViewPath());
+            return $this->makeThemeView();
         }
 
         return function (array $data) {
@@ -216,7 +219,44 @@ trait ComposesMarkup
 
     protected function hasThemeView(): bool
     {
-        return self::$themeViewExists[static::class] ??= view()->exists($this->resolveViewPath());
+        return self::$themeViewExists[static::class] ??= $this->resolveSiblingView() !== null
+            || view()->exists($this->resolveViewPath());
+    }
+
+    /**
+     * A view next to the class wins over resources/views/components/...
+     *
+     * @param  array<string, mixed>  $data
+     */
+    protected function makeThemeView(array $data = []): View
+    {
+        $sibling = $this->resolveSiblingView();
+
+        if ($sibling !== null) {
+            return view()->file($sibling, $data);
+        }
+
+        return $this->view($this->resolveViewPath(), $data);
+    }
+
+    /**
+     * `{name}.blade.php` in the same folder as the component class, where
+     * `{name}` is the schema name (e.g. Ui/Button/button.blade.php).
+     */
+    protected function resolveSiblingView(): ?string
+    {
+        if (! array_key_exists(static::class, self::$siblingViews)) {
+            $file = (new \ReflectionClass(static::class))->getFileName();
+            $candidate = $file !== false && $this->name !== ''
+                ? dirname($file).DIRECTORY_SEPARATOR.$this->name.'.blade.php'
+                : null;
+
+            self::$siblingViews[static::class] = $candidate !== null && is_file($candidate)
+                ? $candidate
+                : false;
+        }
+
+        return self::$siblingViews[static::class] ?: null;
     }
 
     public function resolveRootTag(): string

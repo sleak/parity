@@ -21,6 +21,9 @@ class ConfigCollector
 
     protected bool $discovered = false;
 
+    /** @var array<string, string> path => namespace */
+    protected array $extraLocations = [];
+
     public function register(string $name, array $schema, ?string $class = null): void
     {
         $this->configs[$name] = $schema;
@@ -186,21 +189,68 @@ class ConfigCollector
         return true;
     }
 
+    /**
+     * Register an extra directory of Composable components, e.g. from a
+     * package service provider. Picked up by the next filesystem discovery.
+     */
+    public function addLocation(string $path, string $namespace): void
+    {
+        $this->extraLocations[rtrim($path, '/\\')] = trim($namespace, '\\');
+    }
+
+    /**
+     * Every directory scanned for components: the primary location from
+     * `parity.components.path` / `.namespace`, then `parity.components.locations`,
+     * then locations added at runtime with {@see addLocation()}.
+     *
+     * @return array<string, string> path => namespace
+     */
+    public function locations(): array
+    {
+        $locations = [];
+
+        $primaryPath = config('parity.components.path') ?? app_path('View/Components');
+        $primaryNamespace = config('parity.components.namespace') ?? 'App\\View\\Components';
+        $locations[rtrim($primaryPath, '/\\')] = trim($primaryNamespace, '\\');
+
+        foreach ((array) config('parity.components.locations', []) as $key => $location) {
+            if (is_string($key) && is_string($location)) {
+                $locations[rtrim($key, '/\\')] = trim($location, '\\');
+
+                continue;
+            }
+
+            if (is_array($location) && isset($location['path'], $location['namespace'])) {
+                $locations[rtrim($location['path'], '/\\')] = trim($location['namespace'], '\\');
+            }
+        }
+
+        return array_merge($locations, $this->extraLocations);
+    }
+
     protected function discoverFromFilesystem(?string $path = null, ?string $namespace = null): void
     {
         $this->discovered = true;
-        $path = $path ?? config('parity.components.path') ?? app_path('View/Components');
-        $namespace = $namespace ?? config('parity.components.namespace') ?? 'App\\View\\Components';
 
+        $locations = $path !== null
+            ? [rtrim($path, '/\\') => trim($namespace ?? config('parity.components.namespace') ?? 'App\\View\\Components', '\\')]
+            : $this->locations();
+
+        foreach ($locations as $locationPath => $locationNamespace) {
+            $this->discoverIn($locationPath, $locationNamespace);
+        }
+    }
+
+    protected function discoverIn(string $path, string $namespace): void
+    {
         if (! is_dir($path)) {
             return;
         }
 
         foreach (File::allFiles($path) as $file) {
-            $relative = str_replace([$path.DIRECTORY_SEPARATOR, '.php'], ['', ''], $file->getPathname());
-            $class = $namespace.'\\'.str_replace(DIRECTORY_SEPARATOR, '\\', $relative);
+            $class = self::classFromFile($path, $namespace, $file->getPathname());
 
-            if (! class_exists($class)) {
+            if ($class === null || ! class_exists($class)) {
                 continue;
             }
 
@@ -223,6 +273,41 @@ class ConfigCollector
             $name = $schema['name'] ?? $this->nameFromClass($reflection->getShortName());
             $this->register($name, $schema, $class);
         }
+    }
+
+    /**
+     * Map a file to the class it would declare under PSR-4, or null when the
+     * file cannot be a component class.
+     *
+     * Only `StudlyName.php` files qualify. Blade views (`name.blade.php`),
+     * scripts, styles and lowercase PHP files that sit next to a component are
+     * skipped before `class_exists()`, which would otherwise make the PSR-4
+     * autoloader include them as PHP.
+     */
+    public static function classFromFile(string $path, string $namespace, string $file): ?string
+    {
+        if (! str_ends_with($file, '.php') || str_ends_with($file, '.blade.php')) {
+            return null;
+        }
+
+        $relative = substr($file, strlen(rtrim($path, '/\\')) + 1, -4);
+        $segments = preg_split('#[/\\\\]#', $relative) ?: [];
+
+        if ($segments === []) {
+            return null;
+        }
+
+        foreach ($segments as $segment) {
+            if (! preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $segment)) {
+                return null;
+            }
+        }
+
+        if (! ctype_upper(end($segments)[0])) {
+            return null;
+        }
+
+        return trim($namespace, '\\').'\\'.implode('\\', $segments);
     }
 
     private function nameFromClass(string $className): string

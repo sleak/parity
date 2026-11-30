@@ -175,6 +175,43 @@ describe('parity vite plugin load', () => {
 
         fs.rmSync(tempRoot, { recursive: true, force: true });
     });
+
+    it('ignores co-located blade views when checking staleness', () => {
+        const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'parity-vite-blade-'));
+        const manifestDir = path.join(tempRoot, 'resources/js/parity');
+        const buttonDir = path.join(tempRoot, 'app/View/Components/Ui/Button');
+        fs.mkdirSync(manifestDir, { recursive: true });
+        fs.mkdirSync(buttonDir, { recursive: true });
+
+        const manifestPath = path.join(manifestDir, 'manifest.json');
+        fs.writeFileSync(manifestPath, JSON.stringify({
+            schemaVersion: '1.0',
+            components: { button: 'Button' },
+        }));
+        const old = new Date('2020-01-01T00:00:00Z');
+        fs.utimesSync(manifestPath, old, old);
+
+        const phpPath = path.join(buttonDir, 'Button.php');
+        fs.writeFileSync(phpPath, '<?php\n');
+        fs.utimesSync(phpPath, old, old);
+
+        const bladePath = path.join(buttonDir, 'button.blade.php');
+        fs.writeFileSync(bladePath, '<button>{{ $slot }}</button>\n');
+        const newer = new Date('2026-01-01T00:00:00Z');
+        fs.utimesSync(bladePath, newer, newer);
+
+        const warnings = [];
+        const result = checkManifest({
+            manifestPath,
+            componentsDir: path.join(tempRoot, 'app/View/Components'),
+            warn: (message) => warnings.push(message),
+        });
+
+        expect(result.reason).toBe('ok');
+        expect(warnings).toEqual([]);
+
+        fs.rmSync(tempRoot, { recursive: true, force: true });
+    });
 });
 
 describe('parity vite plugin types', () => {

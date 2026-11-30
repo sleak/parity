@@ -1,37 +1,36 @@
 <?php
 
-use App\View\Components\ProbeButton;
-use App\View\Components\Ui\ProbeChip;
+use App\View\Components\ProbeButton\ProbeButton;
+use App\View\Components\Ui\ProbeChip\ProbeChip;
 use Illuminate\Support\Facades\File;
 
 beforeEach(function () {
-    $this->rootComponent = app_path('View/Components/ProbeButton.php');
-    $this->uiComponent = app_path('View/Components/Ui/ProbeChip.php');
+    $this->componentsPath = app_path('View/Components');
 });
 
 afterEach(function () {
-    foreach ([$this->rootComponent, $this->uiComponent] as $path) {
-        if (is_string($path) && File::exists($path)) {
+    foreach (['ProbeButton', 'ProbeButton.php', 'Ui', 'Forms', 'Probe'] as $entry) {
+        $path = $this->componentsPath.'/'.$entry;
+
+        if (File::isDirectory($path)) {
+            File::deleteDirectory($path);
+        } elseif (File::exists($path)) {
             File::delete($path);
         }
     }
-
-    $uiDir = app_path('View/Components/Ui');
-
-    if (File::isDirectory($uiDir) && count(File::files($uiDir)) === 0) {
-        File::deleteDirectory($uiDir);
-    }
 });
 
-it('scaffolds a root component with a valid match chain', function () {
+it('scaffolds a component in its own folder with a valid match chain', function () {
     $this->artisan('parity:make', ['name' => 'ProbeButton'])
         ->assertSuccessful();
 
-    expect($this->rootComponent)->toBeFile()
-        ->and(File::get($this->rootComponent))->toContain('namespace App\\View\\Components;')
-        ->and(File::get($this->rootComponent))->toContain("->case('sm')->classes('text-sm')->end()");
+    $path = $this->componentsPath.'/ProbeButton/ProbeButton.php';
 
-    require_once $this->rootComponent;
+    expect($path)->toBeFile()
+        ->and(File::get($path))->toContain('namespace App\\View\\Components\\ProbeButton;')
+        ->and(File::get($path))->toContain("->case('sm')->classes('text-sm')->end()");
+
+    require_once $path;
 
     $schema = ProbeButton::compose();
 
@@ -40,16 +39,56 @@ it('scaffolds a root component with a valid match chain', function () {
         ->and($schema['matches'])->not->toBeEmpty();
 });
 
-it('scaffolds ui components under the Ui namespace', function () {
-    $this->artisan('parity:make', ['name' => 'ProbeChip', '--ui' => true])
+it('reads the category from the name or from --ui', function () {
+    $this->artisan('parity:make', ['name' => 'Forms/ProbeToggle'])->assertSuccessful();
+    $this->artisan('parity:make', ['name' => 'ProbeChip', '--ui' => true])->assertSuccessful();
+
+    $toggle = $this->componentsPath.'/Forms/ProbeToggle/ProbeToggle.php';
+    $chip = $this->componentsPath.'/Ui/ProbeChip/ProbeChip.php';
+
+    expect(File::get($toggle))->toContain('namespace App\\View\\Components\\Forms\\ProbeToggle;')
+        ->and(File::get($chip))->toContain('namespace App\\View\\Components\\Ui\\ProbeChip;');
+
+    require_once $chip;
+
+    expect(ProbeChip::compose()['name'])->toBe('probe-chip');
+});
+
+it('creates a sibling view with --view', function () {
+    $this->artisan('parity:make', ['name' => 'ProbeBadge', '--category' => 'Ui', '--view' => true])
         ->assertSuccessful();
 
-    expect($this->uiComponent)->toBeFile()
-        ->and(File::get($this->uiComponent))->toContain('namespace App\\View\\Components\\Ui;');
+    $view = $this->componentsPath.'/Ui/ProbeBadge/probe-badge.blade.php';
 
-    require_once $this->uiComponent;
+    expect($view)->toBeFile()
+        ->and(File::get($view))->toContain('$attributes->merge($attr)');
+});
 
-    $schema = ProbeChip::compose();
+it('keeps the flat layout with --flat', function () {
+    $this->artisan('parity:make', ['name' => 'Probe/ProbeFlat', '--flat' => true])
+        ->assertSuccessful();
 
-    expect($schema['name'])->toBe('probe-chip');
+    $path = $this->componentsPath.'/Probe/ProbeFlat.php';
+
+    expect($path)->toBeFile()
+        ->and(File::get($path))->toContain('namespace App\\View\\Components\\Probe;');
+});
+
+it('refuses to overwrite an existing component', function () {
+    $this->artisan('parity:make', ['name' => 'Ui/ProbeTwice'])->assertSuccessful();
+    $this->artisan('parity:make', ['name' => 'Ui/ProbeTwice'])->assertFailed();
+});
+
+it('follows the configured components path and namespace', function () {
+    $custom = $this->componentsPath.'/Probe/Custom';
+
+    config([
+        'parity.components.path' => $custom,
+        'parity.components.namespace' => 'Acme\\Ui',
+    ]);
+
+    $this->artisan('parity:make', ['name' => 'Ui/ProbeCustom'])->assertSuccessful();
+
+    expect(File::get($custom.'/Ui/ProbeCustom/ProbeCustom.php'))
+        ->toContain('namespace Acme\\Ui\\Ui\\ProbeCustom;');
 });

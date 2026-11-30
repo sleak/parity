@@ -13,9 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `@parity/alpine` (`parityInteractions`) runs those contracts on the published page. The editor uses `useDisclosure` and `useSelection`.
 - `parity_participant()` for participants rendered outside the schema, such as a tab button in a loop.
 - `parity:doctor` checks interaction graphs. Alpine directive attributes warn and do not fail the command.
+- Component folders. A `{name}.blade.php` next to the component class replaces the default shell before `components.{category}.{name}` is tried.
+- `parity.components.locations` and `Parity::addComponentLocation()` scan more component directories.
+- `parity:make` takes a category (`Ui/Button` or `--category=Ui`) and `--view`.
 
 ### Changed
 
+- `parity:make` writes `{Category}/{Name}/{Name}.php` by default and follows `parity.components.path` and `.namespace`. `--flat` keeps the old layout.
 - The package name is `sleak/parity`. The PHP namespace is `Sleak\Parity`. `@parity` and `window.parity` are unchanged.
 
 ### Deprecated
@@ -24,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Discovery no longer passes views, scripts, or lowercase PHP files next to a component to `class_exists()`. PSR-4 autoloading would include them as PHP.
+- The Vite plugin's stale-manifest check ignores `*.blade.php` files.
 - Class strings are no longer HTML-escaped inside the attribute array. The Blade view escapes them, so a child class such as `[&>svg]:size-full` was encoded twice and never matched.
 - `@click` and its modifiers are valid attribute names. The editor still suppresses them with the other Alpine directives.
 

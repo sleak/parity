@@ -26,12 +26,18 @@ return [
     |--------------------------------------------------------------------------
     |
     | Namespace prefix and path for Parity Blade components that expose a
-    | static compose() method.
+    | static compose() method. Components may be flat (Ui/Button.php) or own
+    | a folder (Ui/Button/Button.php). Only StudlyName.php files are treated
+    | as classes, so views, scripts and styles can sit next to the class.
+    |
+    | "locations" adds more directories as path => namespace pairs. Packages
+    | can call Parity::addComponentLocation() instead.
     |
     */
     'components' => [
         'namespace' => 'App\\View\\Components',
         'path' => null,
+        'locations' => [],
     ],
 
     /*
