@@ -117,5 +117,3 @@ On the first `data()` / `render()` call:
 | `toSchema()` | Serialize; injects `schemaVersion`; throws if builders are unclosed |
 
 Full reference: [schema-v1.md](schema-v1.md). Class strategies and presets: [classes.md](classes.md). Value transforms: [transforms.md](transforms.md).
-
-Coming from a hand-rolled theme component layer? The [Sleak theme's upgrade guide](https://github.com/adamalexandersson/sleak) (`docs/migrating-from-dsl.md`) is a worked example of migrating to this API.

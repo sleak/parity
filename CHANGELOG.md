@@ -159,4 +159,4 @@ Initial public release. Schema version **1.0**.
 
 ### Notes
 
-Pre-1.0 internal builds were never published for external use. There is no upgrade path from those builds — install `^1.0` and author against the current API. Migrating a Sleak theme off the old `BaseComponent` DSL is documented in that theme's `docs/migrating-from-dsl.md`, not in this package.
+Pre-1.0 internal builds were never published for external use. There is no upgrade path from those builds — install `^1.0` and author against the current API.

@@ -31,7 +31,7 @@ Full four-step guide (config publish, Vite plugin, manifest): [docs/installation
 | [Classes](docs/classes.md) | Strategies, presets, tokens |
 | [Hosts](docs/hosts.md) | Laravel and WordPress adapters |
 | [Testing](docs/testing.md) | Fixtures and parity coverage |
-| [Upgrading](docs/upgrading.md) | Package vs schema versioning |
+| [Interactions](docs/interactions.md) | Shared behavior for Blade and the editor |
 
 ## Commands
 
@@ -48,7 +48,7 @@ On plain Laravel, use `php artisan` instead of `wp acorn`.
 
 ## Schema version
 
-Parity uses schema version **1.0**. The editor runtime warns on a **major** mismatch and tolerates minor differences. See [docs/upgrading.md](docs/upgrading.md).
+Parity uses schema version **1.0**. The editor runtime warns on a **major** mismatch and tolerates minor differences. Interaction contracts are documented in [docs/interactions.md](docs/interactions.md).
 
 ## Contributing
 
