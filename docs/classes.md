@@ -17,7 +17,7 @@ Configured in `config/parity.php`:
 | `tailwind` (default) | Conflict resolution via [tailwind-merge-php](https://github.com/gehrisandro/tailwind-merge-php) | Bundled as a package `require` |
 | `passthrough` | Concatenate and deduplicate tokens | None |
 
-The editor bundle always includes `tailwind-merge`, so the JS side resolves conflicts when the strategy is `tailwind`.
+The editor source imports the npm package `tailwind-merge`. Parity's own `dist/parity.js` bundles it. A host that compiles the source through the Vite plugin has to install `tailwind-merge` itself, because a Composer install does not bring npm dependencies.
 
 Custom font-size names are not part of Tailwind's default scale. Register them before the first merge or `text-body` is classified as a text color and removed when another `text-*` color is present. In PHP, pass the suffixes through `TailwindMerge\Support\Config::setAdditionalConfig()` under `classGroups.font-size`. In the editor, set `parity.classes.fontSize` to that same list (`body`, `heading-sm`). It is exported on `window.parity.config.classes.fontSize`.
 

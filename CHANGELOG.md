@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-02
+
+### Changed
+
+- PHP 8.4 and Laravel 13 are the only supported versions.
+- Tests run on Pest 5.3.
+- The editor build uses Vite 8, Vitest 5, and the current WordPress packages. `tailwind-merge` is a runtime dependency, so a host that compiles the editor source installs it with npm.
+
 ## [1.2.1] - 2026-11-30
 
 ### Fixed

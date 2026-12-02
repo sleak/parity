@@ -11,7 +11,7 @@ description: >-
 
 The package version is the git tag. `composer.json` and `package.json` have no version field. Do not add one. `package.json` stays private and named `@adamalexandersson/parity`.
 
-`src/Schema/Version.php` `CURRENT` is the schema version (`1.0`). Leave it when the package version changes.
+`src/Schema/Version.php` `CURRENT` is the schema version (`1.0`). Leave it when the package version changes. PHP is `^8.4` and the Illuminate packages are `^13.0`.
 
 ## Before the commit
 

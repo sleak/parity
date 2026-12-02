@@ -44,6 +44,12 @@ export default defineConfig({
 });
 ```
 
+The plugin compiles Parity's editor source. That source imports the npm package `tailwind-merge`. Composer does not install it, so the host project has to:
+
+```bash
+npm install tailwind-merge@^3
+```
+
 Regenerate the committed manifest before `dev` / `build` (needs a booted host):
 
 ```json
