@@ -17,6 +17,7 @@ use Sleak\Parity\Tests\TestCase;
 
 pest()->extend(TestCase::class)->in(
     'ShellFallbackTest.php',
+    'CompiledViewTest.php',
     'VendorPublishTest.php',
     'ProviderHostTest.php',
     'ManifestAndDoctorTest.php',

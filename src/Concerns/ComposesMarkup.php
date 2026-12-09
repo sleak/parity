@@ -9,6 +9,7 @@ use Sleak\Parity\Contracts\Composable;
 use Sleak\Parity\Render\SchemaRenderer;
 use Sleak\Parity\Schema\SlotCollector;
 use Sleak\Parity\Support\Html;
+use Sleak\Parity\View\PinnedView;
 
 /**
  * Schema-driven markup composition for Blade components.
@@ -274,16 +275,26 @@ trait ComposesMarkup
         return Html::safeTag($fallback);
     }
 
-    /** @param array<string, mixed> $data */
-    protected function renderDefaultShell(array $data, ?string $content = null): string
+    /**
+     * The shell view itself, not its rendered HTML. A string would be compiled
+     * again as Blade, once per unique render.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    protected function renderDefaultShell(array $data, ?string $content = null): View
     {
-        return view($this->resolveShellViewPath(), [
+        $view = view($this->resolveShellViewPath(), [
             'element' => $this->resolveRootTag(),
             'attr' => $this->attr,
             'attributes' => $data['attributes'] ?? null,
             'content' => $content,
             'slot' => $data['slot'] ?? null,
-        ])->render();
+        ]);
+
+        return new PinnedView($view, [
+            'element' => $this->resolveRootTag(),
+            'content' => $content,
+        ]);
     }
 
     protected function resolveShellViewPath(): string

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-09
+
+### Fixed
+
+- The default shell returns its Blade view instead of rendered HTML. Laravel no longer writes a compiled view for every unique component render, and slot text is not compiled as Blade a second time.
+
+### Changed
+
+- `renderDefaultShell()` returns a `View` instead of a string.
+
 ## [1.3.1] - 2026-12-02
 
 ### Changed
