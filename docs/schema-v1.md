@@ -410,7 +410,7 @@ Configure the fallback view via `config('parity.shell_view')` (default: `Parity:
 - `->uniqueId('panel')` — set this node's `id` from a generated unique ID
 - `->attr('for')->idRef('field')->end()` — reference a generated unique ID
 - `->attr('type')->from('type')->unless('link.href')->end()` — conditional attributes
-- `->visible('prop')` / `->hidden('prop')` — whether the node renders
+- `->visible('prop')` / `->hidden('prop')` — whether the node renders. Also take a condition: `->visible(ConditionBuilder::equals('mark', 'dot'))`, or a group from `ConditionBuilder::any()` / `all()`
 - `->when()` / `->unless()` on classes (and builders) — condition the thing just declared
 - `->xData()` / `->xInit()` / `->xShow()` / `->xCloak()` / `->xOn()` / `->xBind()` — Alpine attribute helpers
 

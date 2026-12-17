@@ -384,18 +384,42 @@ class Node
         return new StyleBuilder($this, $property);
     }
 
-    public function visible(string $prop): static
+    /**
+     * Render the node only when the condition holds: a prop name (truthy), a
+     * ConditionBuilder, or a condition array such as ConditionBuilder::any([...]).
+     *
+     * @param  string|ConditionBuilder|array<string, mixed>  $condition
+     */
+    public function visible(string|ConditionBuilder|array $condition): static
     {
-        $this->visibleWhen = ConditionBuilder::truthy($prop)->toArray();
+        $this->visibleWhen = $this->conditionFrom($condition);
 
         return $this;
     }
 
-    public function hidden(string $prop): static
+    /**
+     * Skip the node when the condition holds. Takes the same forms as visible().
+     *
+     * @param  string|ConditionBuilder|array<string, mixed>  $condition
+     */
+    public function hidden(string|ConditionBuilder|array $condition): static
     {
-        $this->hiddenWhen = ConditionBuilder::truthy($prop)->toArray();
+        $this->hiddenWhen = $this->conditionFrom($condition);
 
         return $this;
+    }
+
+    /**
+     * @param  string|ConditionBuilder|array<string, mixed>  $condition
+     * @return array<string, mixed>
+     */
+    protected function conditionFrom(string|ConditionBuilder|array $condition): array
+    {
+        return match (true) {
+            is_string($condition) => ConditionBuilder::truthy($condition)->toArray(),
+            $condition instanceof ConditionBuilder => $condition->toArray(),
+            default => $condition,
+        };
     }
 
     public function richText(string $prop, ?string $placeholder = null, array $allowedFormats = []): static

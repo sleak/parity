@@ -53,7 +53,6 @@ class ManifestCommand extends Command
         }
 
         $manifest = [
-            'generatedAt' => now()->toIso8601String(),
             'schemaVersion' => Version::CURRENT,
             'components' => $components,
         ];

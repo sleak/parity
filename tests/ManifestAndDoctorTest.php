@@ -49,10 +49,23 @@ it('writes a committed manifest with reflected constructor props', function () {
         ]);
 });
 
+it('writes the same manifest when no schema changed', function () {
+    $path = base_path($this->outputRelative.'/manifest.json');
+
+    $this->artisan('parity:manifest')->assertSuccessful();
+    $first = File::get($path);
+
+    $this->travel(5)->minutes();
+
+    $this->artisan('parity:manifest')->assertSuccessful();
+
+    expect(File::get($path))->toBe($first)
+        ->and(json_decode($first, true, 512, JSON_THROW_ON_ERROR))->not->toHaveKey('generatedAt');
+});
+
 it('fails doctor when the manifest drifts from discovered schemas', function () {
     $manifestPath = base_path($this->outputRelative.'/manifest.json');
     File::put($manifestPath, json_encode([
-        'generatedAt' => now()->toIso8601String(),
         'schemaVersion' => Version::CURRENT,
         'components' => [
             'shell-structure-test' => [

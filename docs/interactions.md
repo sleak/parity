@@ -54,6 +54,15 @@ The resolver derives ids and ARIA. Disclosure ids come from the instance id bag 
 
 `data-parity-collapse` on a panel opts into a height transition. It is not `x-collapse`.
 
+Set `--parity-collapse-duration` and `--parity-collapse-easing` on the panel to follow the host's motion tokens (`200ms` and `ease` by default, `0s` turns the animation off). Only `height` animates: put open-state padding on an element inside the panel, not on the panel, so it does not jump.
+
+```css
+[data-parity-collapse] {
+    --parity-collapse-duration: var(--motion-duration-medium);
+    --parity-collapse-easing: var(--motion-easing-standard);
+}
+```
+
 ## Frontend
 
 `@parity/alpine` exports `parityInteractions`. Register it on the Alpine instance the page already owns:
