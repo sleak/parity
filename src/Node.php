@@ -48,6 +48,9 @@ class Node
 
     protected ?array $hiddenWhen = null;
 
+    /** @var array{value: string, domain: string|null}|null */
+    protected ?array $textConfig = null;
+
     protected ?array $richTextConfig = null;
 
     /** @var array<string, mixed>|null */
@@ -422,6 +425,20 @@ class Node
         };
     }
 
+    /**
+     * Output a fixed string, the same in every instance and not editable in the editor.
+     * It is translated when it renders, with the text domain given ('default' when null).
+     */
+    public function text(string $text, ?string $domain = null): static
+    {
+        $this->textConfig = [
+            'value' => $text,
+            'domain' => $domain,
+        ];
+
+        return $this;
+    }
+
     public function richText(string $prop, ?string $placeholder = null, array $allowedFormats = []): static
     {
         $this->richTextConfig = [
@@ -529,8 +546,16 @@ class Node
             $schema['hidden'] = $this->hiddenWhen;
         }
 
+        if ($this->textConfig !== null && $this->richTextConfig !== null) {
+            throw new SchemaException("Node '{$this->key}' has both text() and richText(). Use one.");
+        }
+
         if ($this->richTextConfig !== null) {
             $schema['richText'] = $this->richTextConfig;
+        }
+
+        if ($this->textConfig !== null) {
+            $schema['text'] = $this->textConfig;
         }
 
         if ($this->componentConfig !== null) {

@@ -16,6 +16,7 @@ export class SchemaRenderer {
         this.componentName = componentName;
         this.config = config ?? getParityConfig()[componentName] ?? {};
         this.props = props;
+        this.props = this.deriveProps(this.config.derived ?? []);
         this.instanceIds = new InstanceIds(componentName, props);
         this.classNames = new ClassNameGenerator();
         this.rootBlock = this.classNames.resolveBlock(this.config);
@@ -105,6 +106,7 @@ export class SchemaRenderer {
             attributes,
             slot: schema.slot ?? null,
             richText: schema.richText ?? null,
+            text: schema.text?.value || null,
             component: schema.component ?? null,
             children,
         };
@@ -503,6 +505,28 @@ export class SchemaRenderer {
             default:
                 return String(value);
         }
+    }
+
+    /**
+     * Apply the schema's derived props in order, as DerivedProps does in PHP.
+     */
+    deriveProps(derived) {
+        if (!Array.isArray(derived) || derived.length === 0) {
+            return this.props;
+        }
+
+        this.props = { ...this.props };
+
+        derived.forEach((entry) => {
+            if (!entry?.prop) {
+                return;
+            }
+
+            const holds = this.evaluateCondition(entry.condition ?? null);
+            this.props[entry.prop] = holds ? (entry.then ?? true) : (entry.else ?? false);
+        });
+
+        return this.props;
     }
 
     evaluateCondition(condition) {

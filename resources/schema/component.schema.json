@@ -34,6 +34,20 @@
             "type": "array",
             "items": { "type": "string" }
         },
+        "derived": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["prop", "condition"],
+                "properties": {
+                    "prop": { "type": "string", "minLength": 1 },
+                    "condition": { "$ref": "#/$defs/condition" },
+                    "then": {},
+                    "else": {}
+                },
+                "additionalProperties": false
+            }
+        },
         "classRules": {
             "type": "array",
             "items": { "$ref": "#/$defs/classRule" }
@@ -284,6 +298,15 @@
                     "additionalProperties": true
                 },
                 "richText": { "type": ["object", "null"] },
+                "text": {
+                    "type": ["object", "null"],
+                    "required": ["value"],
+                    "properties": {
+                        "value": { "type": "string" },
+                        "domain": { "type": ["string", "null"] }
+                    },
+                    "additionalProperties": false
+                },
                 "component": {
                     "oneOf": [
                         { "type": "null" },

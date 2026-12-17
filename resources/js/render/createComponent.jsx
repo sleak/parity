@@ -129,12 +129,12 @@ function renderStructure({
             svgParent: svg,
         });
 
-        const showComponentRef = ! element.richText && ! renderDefaultSlot && ! slotContent;
+        const showComponentRef = ! element.text && ! element.richText && ! renderDefaultSlot && ! slotContent;
         const componentNode = showComponentRef
             ? renderComponentRef(element, props, registry)
             : null;
 
-        const primaryContent = element.richText && setAttributes ? (
+        const primaryContent = element.text ? element.text : element.richText && setAttributes ? (
             <RichText
                 value={props[element.richText.prop] ?? ''}
                 onChange={(value) => setAttributes({ [element.richText.prop]: value })}
@@ -250,7 +250,7 @@ export function createComponent(componentName, registry = {}) {
                 structure,
                 slotElement: config.defaultSlot ?? null,
                 slotConfig: slotConfigResolved,
-                props: structureProps,
+                props: renderer.props,
                 setAttributes: editable ? setAttributes : null,
                 namedSlotProps,
                 registry,

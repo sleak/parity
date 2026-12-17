@@ -2,6 +2,7 @@
 
 namespace Sleak\Parity;
 
+use Sleak\Parity\Builders\ConditionBuilder;
 use Sleak\Parity\Schema\SlotCollector;
 
 final class Component extends Node
@@ -13,6 +14,9 @@ final class Component extends Node
     protected ?string $category = null;
 
     protected ?string $blockName = null;
+
+    /** @var list<array{prop: string, condition: array<string, mixed>, then: mixed, else: mixed}> */
+    protected array $derived = [];
 
     public static function make(string $name, ?string $tag = 'div'): static
     {
@@ -48,10 +52,33 @@ final class Component extends Node
         return $this;
     }
 
+    /**
+     * Derive a prop from the others before both runtimes render: `then` when the
+     * condition holds, `else` otherwise. Entries apply in order, so a later one can
+     * read an earlier one, and a derived prop replaces a passed value of that name.
+     *
+     * @param  string|ConditionBuilder|array<string, mixed>  $condition
+     */
+    public function derive(string $prop, string|ConditionBuilder|array $condition, mixed $then = true, mixed $else = false): self
+    {
+        $this->derived[] = [
+            'prop' => $prop,
+            'condition' => $this->conditionFrom($condition),
+            'then' => $then,
+            'else' => $else,
+        ];
+
+        return $this;
+    }
+
     public function toSchema(): array
     {
         $schema = parent::toSchema();
         $schema['name'] = $this->name;
+
+        if ($this->derived !== []) {
+            $schema['derived'] = $this->derived;
+        }
 
         if ($this->category !== null) {
             $schema['category'] = $this->category;

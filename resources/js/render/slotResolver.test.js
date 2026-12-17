@@ -34,4 +34,10 @@ describe('slotResolver', () => {
             'body.content',
         )).toBe(true);
     });
+
+    it('does not put the default slot in a text node', () => {
+        const element = { slot: { name: null, default: true }, text: 'Fixed', children: {} };
+
+        expect(shouldRenderDefaultSlot(element, 'label', 'label', null)).toBe(false);
+    });
 });

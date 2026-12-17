@@ -6,6 +6,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Sleak\Parity\Config\ConfigCollector;
 use Sleak\Parity\Contracts\Composable;
+use Sleak\Parity\Render\DerivedProps;
 use Sleak\Parity\Render\SchemaRenderer;
 use Sleak\Parity\Schema\SlotCollector;
 use Sleak\Parity\Support\Html;
@@ -65,7 +66,7 @@ trait ComposesMarkup
         $this->schema = $this->resolvedSchema();
         $this->name = $this->resolveComponentName($this->schema);
         $this->prepare();
-        $this->props = $this->collectPublicProps();
+        $this->props = DerivedProps::apply($this->schema, $this->collectPublicProps());
         $this->resolveElement();
         $this->build();
     }

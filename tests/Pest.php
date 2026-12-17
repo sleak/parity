@@ -26,6 +26,7 @@ pest()->extend(TestCase::class)->in(
     'SchemaCacheTest.php',
     'ZeroConfigTest.php',
     'ColocatedComponentsTest.php',
+    'StaticTextAndDerivedPropsTest.php',
 );
 
 /*

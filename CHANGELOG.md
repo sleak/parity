@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `visible()` and `hidden()` take a condition as well as a prop name: a `ConditionBuilder`, or a group from `ConditionBuilder::any()` / `all()`.
+- `Node::text($text, $domain)` outputs a fixed, escaped string that is not editable in the editor. It is translated when it renders, so the schema cache stays locale-free.
+- `Component::derive($prop, $condition, $then, $else)` derives a prop from the others. Both the PHP and the JavaScript runtime apply it before rendering, so the editor no longer needs the value passed in.
 - The disclosure collapse reads `--parity-collapse-duration` and `--parity-collapse-easing` from the panel. `200ms` and `ease` are the fallbacks, and a zero duration toggles without animating.
 
 ### Changed

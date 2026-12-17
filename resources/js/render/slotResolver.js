@@ -14,7 +14,7 @@ function isSlotNode(element, path, key, slotElement) {
 }
 
 export function shouldRenderDefaultSlot(element, path, key, slotElement) {
-    if (element.richText) {
+    if (element.richText || element.text) {
         return false;
     }
 

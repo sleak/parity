@@ -28,6 +28,8 @@ function expectedClassSnapshots(): array
         'kebab-grid-responsive' => 'grid grid-md-2',
         'bem-organizer' => 'o-tabs o-tabs--orientation-vertical',
         'naming-omission' => 'c-card',
+        'derived-props-button' => 'cta cta--interactive tone-action',
+        'derived-props-span' => 'cta tone-static',
     ];
 }
 

@@ -63,7 +63,9 @@
                 <{{ $tag }}{!! $attrString !!}>
             @endif
 
-            @if (! empty($element['richText']))
+            @if (isset($element['text']) && $element['text'] !== '')
+                {{ $element['text'] }}
+            @elseif (! empty($element['richText']))
                 @php
                     $rtProp = $element['richText']['prop'] ?? null;
                     $hasRichTextProp = is_string($rtProp) && array_key_exists($rtProp, $props);

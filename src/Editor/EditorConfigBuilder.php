@@ -4,6 +4,7 @@ namespace Sleak\Parity\Editor;
 
 use Sleak\Parity\Config\ConfigCollector;
 use Sleak\Parity\Contracts\Host;
+use Sleak\Parity\Support\StaticText;
 
 class EditorConfigBuilder
 {
@@ -52,9 +53,36 @@ class EditorConfigBuilder
             'editor' => [
                 'alpine' => config('parity.editor.alpine', 'suppress'),
             ],
-        ], $this->collector->all());
+        ], array_map(
+            fn ($schema) => is_array($schema) ? $this->resolveStaticText($schema) : $schema,
+            $this->collector->all(),
+        ));
 
         return $this->host->filter('parity/editor/config', $config);
+    }
+
+    /**
+     * Translate text() nodes for this request, so the editor shows the same string as
+     * the front end while the schema cache stays locale-free.
+     *
+     * @param  array<string, mixed>  $node
+     * @return array<string, mixed>
+     */
+    protected function resolveStaticText(array $node): array
+    {
+        if (isset($node['text']) && is_array($node['text'])) {
+            $node['text']['value'] = StaticText::resolve($node['text']) ?? '';
+        }
+
+        if (isset($node['children']) && is_array($node['children'])) {
+            foreach ($node['children'] as $key => $child) {
+                if (is_array($child)) {
+                    $node['children'][$key] = $this->resolveStaticText($child);
+                }
+            }
+        }
+
+        return $node;
     }
 
     /**
