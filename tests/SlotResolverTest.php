@@ -26,3 +26,9 @@ it('does not treat empty structure children as present', function () {
     expect(SlotResolver::hasStructureChildren($element['children']))->toBeFalse()
         ->and(SlotResolver::shouldRenderDefaultSlot($element, 'content', 'content', 'content'))->toBeTrue();
 });
+
+it('does not put the default slot in a text node', function () {
+    $element = ['slot' => ['name' => null, 'default' => true], 'text' => 'Fixed', 'children' => []];
+
+    expect(SlotResolver::shouldRenderDefaultSlot($element, 'label', 'label', null))->toBeFalse();
+});

@@ -89,7 +89,9 @@ Discovery finds classes that implement `Composable` under `config('parity.compon
 1. First `data()` or `render()` call runs `bootComposition()` once.
 2. `static::compose()` loads the schema.
 3. `prepare()` runs (override for prop normalization).
-4. Public props are collected, linkable tag resolution runs, then attributes and structure are built.
+4. Public props are collected and the schema's `derive()` entries are applied, then linkable tag resolution runs and attributes and structure are built.
+
+`prepare()` runs only in PHP. A prop the editor also needs goes in `derive()`, which both runtimes apply.
 
 Do not call `parent::__construct(...func_get_args())` — the trait does not depend on constructor cooperation.
 
@@ -161,6 +163,23 @@ Node::make('badge', tag: 'span')
 ```
 
 `MatchBuilder::when()` / `unless()` attach a `condition` object on the match group (same shape as attribute conditions).
+
+## Derived props
+
+`Component::derive($prop, $condition, $then = true, $else = false)` sets a prop from the others before either runtime renders. The condition takes the same forms as `visible()`. Entries apply in order, so a later one can read an earlier one, and a derived prop replaces a passed value of the same name.
+
+```php
+Component::make('cta', tag: 'span')
+    ->derive('isInteractive', ConditionBuilder::in('element', ['a', 'button']))
+    ->derive('tone', 'isInteractive', 'action', 'static')
+    ->classes('cta--interactive')->when('isInteractive')
+```
+
+The schema stores them under `derived`, as `{prop, condition, then, else}`.
+
+## Static text
+
+`->text('(opens in new tab)', 'theme')` outputs a fixed, escaped string that is the same in every instance and not editable in the editor. The schema keeps the untranslated string and its text domain (`{value, domain}`). It is translated each time it renders, with WordPress' `translate()` (domain `default` when none is given) or Laravel's `__()`, and the editor config carries the string translated for the current request. A cached schema never holds the locale it was cached in. A node cannot have both `text()` and `richText()`.
 
 ## Class-rule modes
 
@@ -410,6 +429,7 @@ Configure the fallback view via `config('parity.shell_view')` (default: `Parity:
 - `->uniqueId('panel')` — set this node's `id` from a generated unique ID
 - `->attr('for')->idRef('field')->end()` — reference a generated unique ID
 - `->attr('type')->from('type')->unless('link.href')->end()` — conditional attributes
+- `->text('Fixed', 'domain')` — fixed, translated, non-editable text
 - `->visible('prop')` / `->hidden('prop')` — whether the node renders. Also take a condition: `->visible(ConditionBuilder::equals('mark', 'dot'))`, or a group from `ConditionBuilder::any()` / `all()`
 - `->when()` / `->unless()` on classes (and builders) — condition the thing just declared
 - `->xData()` / `->xInit()` / `->xShow()` / `->xCloak()` / `->xOn()` / `->xBind()` — Alpine attribute helpers

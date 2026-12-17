@@ -13,6 +13,7 @@ use Sleak\Parity\Support\ClassNameGenerator;
 use Sleak\Parity\Support\IdInterpolator;
 use Sleak\Parity\Support\InlineStyleFactory;
 use Sleak\Parity\Support\InstanceIds;
+use Sleak\Parity\Support\StaticText;
 
 class SchemaRenderer
 {
@@ -60,6 +61,7 @@ class SchemaRenderer
      */
     public function renderComponent(array $schema, array $props, ?string $componentName = null): array
     {
+        $props = DerivedProps::apply($schema, $props);
         $this->beginRender($schema, $props, $componentName);
 
         return [
@@ -71,6 +73,7 @@ class SchemaRenderer
     /** @param array<string, mixed> $schema */
     public function renderComponentAttributes(array $schema, array $props, ?string $componentName = null): array
     {
+        $props = DerivedProps::apply($schema, $props);
         $this->beginRender($schema, $props, $componentName);
 
         return $this->buildComponentAttributes($schema, $props, $componentName);
@@ -79,6 +82,7 @@ class SchemaRenderer
     /** @param array<string, mixed> $schema */
     public function renderStructure(array $schema, array $props, ?string $componentName = null): array
     {
+        $props = DerivedProps::apply($schema, $props);
         $this->beginRender($schema, $props, $componentName);
 
         return $this->buildStructureTree($schema, $props);
@@ -193,6 +197,7 @@ class SchemaRenderer
             'attributes' => $attributes,
             'slot' => $schema['slot'] ?? null,
             'richText' => $schema['richText'] ?? null,
+            'text' => isset($schema['text']) && is_array($schema['text']) ? StaticText::resolve($schema['text']) : null,
             'component' => $schema['component'] ?? null,
             'children' => [],
         ];

@@ -22,7 +22,7 @@ final class SlotResolver
     /** @param array<string, mixed> $element */
     public static function shouldRenderDefaultSlot(array $element, string $path, string $key, ?string $slotElement): bool
     {
-        if (! empty($element['richText'])) {
+        if (! empty($element['richText']) || ! empty($element['text'])) {
             return false;
         }
 

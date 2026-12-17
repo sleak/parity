@@ -201,4 +201,12 @@ return [
             'classes' => ['strategy' => 'passthrough'],
         ],
     ],
+    'derived-props-button' => [
+        'schema' => require __DIR__.'/../Schemas/derived-props.php',
+        'props' => ['element' => 'button', 'isInteractive' => false],
+    ],
+    'derived-props-span' => [
+        'schema' => require __DIR__.'/../Schemas/derived-props.php',
+        'props' => ['element' => 'span'],
+    ],
 ];

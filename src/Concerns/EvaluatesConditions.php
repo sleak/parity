@@ -6,6 +6,7 @@ trait EvaluatesConditions
 {
     abstract protected function resolveConditionValue(string $prop): mixed;
 
+    /** @param  array<string, mixed>|string|null  $condition */
     protected function evaluateCondition(array|string|null $condition): bool
     {
         if ($condition === null) {
@@ -52,6 +53,7 @@ trait EvaluatesConditions
         };
     }
 
+    /** @param  array<string, mixed>  $condition */
     protected function evaluateAnyCondition(array $condition): bool
     {
         foreach ($condition['conditions'] ?? [] as $sub) {
@@ -63,6 +65,7 @@ trait EvaluatesConditions
         return false;
     }
 
+    /** @param  array<string, mixed>  $condition */
     protected function evaluateAllCondition(array $condition): bool
     {
         foreach ($condition['conditions'] ?? [] as $sub) {

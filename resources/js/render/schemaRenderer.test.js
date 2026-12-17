@@ -201,3 +201,48 @@ describe('SchemaRenderer conditions', () => {
         expect(structure.field.attributes['aria-labelledby']).toBe('parity-x-label');
     });
 });
+
+describe('SchemaRenderer static text and derived props', () => {
+    const schema = {
+        schemaVersion: '1.0',
+        name: 'cta',
+        derived: [
+            {
+                prop: 'isInteractive',
+                condition: { prop: 'element', operator: 'in', value: ['a', 'button'] },
+                then: true,
+                else: false,
+            },
+            {
+                prop: 'tone',
+                condition: { prop: 'isInteractive', operator: 'truthy' },
+                then: 'action',
+                else: 'static',
+            },
+        ],
+        children: {
+            hint: {
+                tag: 'span',
+                text: { value: '(opens in new tab)', domain: 'theme' },
+                visible: { prop: 'isInteractive', operator: 'truthy' },
+            },
+        },
+    };
+
+    it('derives props in order and replaces a passed value', () => {
+        const props = { element: 'a', isInteractive: false };
+        const renderer = new SchemaRenderer('cta', props, schema);
+
+        expect(renderer.props).toMatchObject({ element: 'a', isInteractive: true, tone: 'action' });
+        expect(props.isInteractive).toBe(false);
+        expect(new SchemaRenderer('cta', { element: 'span' }, schema).props.tone).toBe('static');
+    });
+
+    it('renders text nodes from the derived visibility', () => {
+        const interactive = new SchemaRenderer('cta', { element: 'button' }, schema).renderStructure();
+        const plain = new SchemaRenderer('cta', { element: 'span' }, schema).renderStructure();
+
+        expect(interactive.hint.text).toBe('(opens in new tab)');
+        expect(plain.hint).toBeUndefined();
+    });
+});

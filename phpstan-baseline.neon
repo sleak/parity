@@ -199,24 +199,6 @@ parameters:
 			path: src/Render/SchemaRenderer.php
 
 		-
-			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:evaluateAllCondition\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Render/SchemaRenderer.php
-
-		-
-			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:evaluateAnyCondition\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Render/SchemaRenderer.php
-
-		-
-			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:evaluateCondition\(\) has parameter \$condition with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Render/SchemaRenderer.php
-
-		-
 			message: '#^Method Sleak\\Parity\\Render\\SchemaRenderer\:\:findMatchCase\(\) has parameter \$values with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
