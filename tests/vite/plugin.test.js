@@ -150,7 +150,6 @@ describe('parity vite plugin load', () => {
 
         const manifestPath = path.join(manifestDir, 'manifest.json');
         fs.writeFileSync(manifestPath, JSON.stringify({
-            generatedAt: '2020-01-01T00:00:00+00:00',
             schemaVersion: '1.0',
             components: { button: 'Button' },
         }));

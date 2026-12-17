@@ -1,8 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { nextSelectionIndex } from './selection.js';
-import { bootParityInteractions, isReactOwned } from './plugin.js';
+import { bootParityInteractions, collapseTiming, isReactOwned } from './plugin.js';
+
+const styleWith = (values) => ({
+    getPropertyValue: (name) => values[name] ?? '',
+});
 
 describe('parity interactions plugin', () => {
+    it('reads collapse timing from custom properties with 200ms ease as fallback', () => {
+        expect(collapseTiming(styleWith({}))).toEqual({ duration: '200ms', easing: 'ease', ms: 200 });
+        expect(collapseTiming(styleWith({
+            '--parity-collapse-duration': ' 0.35s ',
+            '--parity-collapse-easing': 'cubic-bezier(0.2, 0, 0, 1)',
+        }))).toEqual({ duration: '0.35s', easing: 'cubic-bezier(0.2, 0, 0, 1)', ms: 350 });
+        expect(collapseTiming(styleWith({ '--parity-collapse-duration': '0ms' })).ms).toBe(0);
+        expect(collapseTiming(styleWith({ '--parity-collapse-duration': 'fast' })).duration).toBe('200ms');
+        expect(collapseTiming(undefined).ms).toBe(200);
+    });
+
     it('moves selection with arrow home and end keys', () => {
         expect(nextSelectionIndex(0, 3, 'ArrowRight')).toBe(1);
         expect(nextSelectionIndex(0, 3, 'ArrowLeft')).toBe(2);

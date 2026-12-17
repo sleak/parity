@@ -18,10 +18,51 @@ function prefersReducedMotion() {
         && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+const DEFAULT_COLLAPSE_DURATION = '200ms';
+const DEFAULT_COLLAPSE_EASING = 'ease';
+
+function toMilliseconds(duration) {
+    const value = Number.parseFloat(duration);
+
+    if (! Number.isFinite(value)) {
+        return null;
+    }
+
+    if (duration.endsWith('ms')) {
+        return value;
+    }
+
+    return duration.endsWith('s') ? value * 1000 : null;
+}
+
+/**
+ * Collapse timing from --parity-collapse-duration and --parity-collapse-easing
+ * on the panel, falling back to 200ms ease.
+ */
+export function collapseTiming(style) {
+    const read = (name) => style?.getPropertyValue?.(name)?.trim() ?? '';
+    let duration = read('--parity-collapse-duration');
+    let ms = toMilliseconds(duration);
+
+    if (ms === null || ms < 0) {
+        duration = DEFAULT_COLLAPSE_DURATION;
+        ms = toMilliseconds(duration);
+    }
+
+    return {
+        duration,
+        easing: read('--parity-collapse-easing') || DEFAULT_COLLAPSE_EASING,
+        ms,
+    };
+}
+
 function setPanelVisibility(panel, open, animate) {
     const collapse = panel.hasAttribute('data-parity-collapse');
+    const timing = collapse && animate && ! prefersReducedMotion()
+        ? collapseTiming(window.getComputedStyle(panel))
+        : null;
 
-    if (! animate || ! collapse || prefersReducedMotion()) {
+    if (! timing || timing.ms === 0) {
         panel.hidden = ! open;
         panel.style.height = '';
         panel.style.overflow = '';
@@ -30,13 +71,30 @@ function setPanelVisibility(panel, open, animate) {
         return;
     }
 
+    const transition = `height ${timing.duration} ${timing.easing}`;
+
     const finish = (callback) => {
-        const done = () => {
+        let finished = false;
+        let timer = null;
+
+        const done = (event) => {
+            if (event && (event.target !== panel || event.propertyName !== 'height')) {
+                return;
+            }
+
+            if (finished) {
+                return;
+            }
+
+            finished = true;
+            clearTimeout(timer);
             panel.removeEventListener('transitionend', done);
             callback();
         };
 
         panel.addEventListener('transitionend', done);
+        // transitionend does not fire when the transition is cancelled or never starts.
+        timer = setTimeout(() => done(), timing.ms + 50);
     };
 
     if (open) {
@@ -46,7 +104,7 @@ function setPanelVisibility(panel, open, animate) {
         panel.style.height = '0px';
 
         requestAnimationFrame(() => {
-            panel.style.transition = 'height 200ms ease';
+            panel.style.transition = transition;
             panel.style.height = `${target}px`;
             finish(() => {
                 panel.style.height = '';
@@ -62,7 +120,7 @@ function setPanelVisibility(panel, open, animate) {
     panel.style.height = `${panel.scrollHeight}px`;
 
     requestAnimationFrame(() => {
-        panel.style.transition = 'height 200ms ease';
+        panel.style.transition = transition;
         panel.style.height = '0px';
         finish(() => {
             panel.hidden = true;

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `visible()` and `hidden()` take a condition as well as a prop name: a `ConditionBuilder`, or a group from `ConditionBuilder::any()` / `all()`.
+- The disclosure collapse reads `--parity-collapse-duration` and `--parity-collapse-easing` from the panel. `200ms` and `ease` are the fallbacks, and a zero duration toggles without animating.
+
+### Changed
+
+- `parity:manifest` no longer writes `generatedAt`, so the manifest only changes when a component changes. The stale-manifest check already compares file times.
+
+### Fixed
+
+- The collapse finishes on the panel's own `height` transition. A transition on a child no longer ends it early, and it also finishes when `transitionend` never fires.
+
 ## [1.3.2] - 2026-12-09
 
 ### Fixed
